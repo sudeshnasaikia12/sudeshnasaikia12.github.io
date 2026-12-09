@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudeshna Saikia — PhD Researcher & Educator</title>
+  <meta name="description" content="Personal and academic portfolio of Sudeshna Saikia, PhD Researcher in Experimental Condensed Matter Physics & Neuromorphic Computing at NIT Warangal, educator at @ExamLeap, and creator at @HeySudeshnaSaikia." />
+
+  <!-- Google Fonts: Instrument Serif, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            ivory: '#FAF9F6',
+            paper: '#F3F1EC',
+            obsidian: '#111318',
+            cleanroom: '#0B0D11',
+            panelDark: '#151922',
+            copper: '#C85A32',
+            copperLight: '#E07A54',
+            slateInk: '#4A5160',
+          },
+          boxShadow: {
+            editorial: '0 20px 45px -20px rgba(17, 19, 24, 0.08)',
+            editorialDark: '0 20px 45px -20px rgba(0, 0, 0, 0.55)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Lab notebook subtle grid background */
+    .lab-grid {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(17, 19, 24, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 19, 24, 0.04) 1px, transparent 1px);
+    }
+    .dark .lab-grid {
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    }
+
+    /* Editorial hairline utilities */
+    .hairline-b {
+      border-bottom: 1px solid rgba(17, 19, 24, 0.1);
+    }
+    .dark .hairline-b {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .hairline-t {
+      border-top: 1px solid rgba(17, 19, 24, 0.1);
+    }
+    .dark .hairline-t {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .hairline {
+      border: 1px solid rgba(17, 19, 24, 0.11);
+    }
+    .dark .hairline {
+      border: 1px solid rgba(255, 255, 255, 0.11);
+    }
+
+    /* Subtle pulse for live lab indicator */
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.85; }
+      70% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #C85A32;
+      animation: pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(200, 90, 50, 0.35); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(200, 90, 50, 0.65); }
+
+    /* Visual Edit Mode indicators */
+    body.edit-mode [contenteditable="true"] {
+      outline: 1.5px dashed rgba(200, 90, 50, 0.65);
+      outline-offset: 3px;
+      border-radius: 6px;
+      cursor: text;
+      transition: outline-color 0.2s ease, background-color 0.2s ease;
+    }
+    body.edit-mode [contenteditable="true"]:focus {
+      outline: 2px solid #C85A32;
+      background-color: rgba(200, 90, 50, 0.06);
+    }
+    body.edit-mode .editable-section-bar {
+      display: flex !important;
+    }
+    body.edit-mode .edit-only-control {
+      display: inline-flex !important;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-obsidian dark:bg-cleanroom dark:text-ivory font-sans antialiased selection:bg-copper selection:text-white transition-colors duration-300">
+
+  <!-- Toast Notification Banner (Replaces alert) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 max-w-sm">
+    <div class="bg-obsidian dark:bg-ivory text-ivory dark:text-obsidian px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 hairline">
+      <span class="w-2 h-2 rounded-full bg-copper shrink-0"></span>
+      <p id="toast-message" class="text-xs font-medium leading-snug"></p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       1. STICKY GLASSMORPHIC HEADER
+  ========================================================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-ivory/85 dark:bg-cleanroom/85 hairline-b transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Monogram & Name -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-obsidian dark:bg-ivory text-ivory dark:text-obsidian flex items-center justify-center font-serif text-xl tracking-tight group-hover:bg-copper dark:group-hover:bg-copper dark:group-hover:text-white transition-colors">
+          S.S.
+        </div>
+        <div class="hidden sm:block">
+          <span class="block text-sm font-semibold tracking-tight leading-none">Sudeshna Saikia</span>
+          <span class="block font-mono text-[11px] text-slateInk dark:text-zinc-400 mt-1">NIT Warangal • Physics</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slateInk dark:text-zinc-300">
+        <a href="#education" class="hover:text-copper dark:hover:text-copperLight transition-colors">Journey</a>
+        <a href="#research" class="hover:text-copper dark:hover:text-copperLight transition-colors">Research</a>
+        <a href="#publications" class="hover:text-copper dark:hover:text-copperLight transition-colors">Publications</a>
+        <a href="#media" class="hover:text-copper dark:hover:text-copperLight transition-colors">Science Media</a>
+        <a href="#personal" class="hover:text-copper dark:hover:text-copperLight transition-colors">Beyond the Lab</a>
+        <a href="#connect" class="hover:text-copper dark:hover:text-copperLight transition-colors">Connect</a>
+      </nav>
+
+      <!-- Actions: Lab Mode Toggle + Download CV + Mobile Drawer Trigger -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="edit-mode-toggle" type="button" onclick="toggleEditMode()" aria-label="Toggle Page Edit Mode"
+          class="px-3 py-2 rounded-xl hairline bg-paper/70 dark:bg-panelDark hover:border-copper dark:hover:border-copperLight text-xs font-mono flex items-center gap-1.5 transition-all">
+          <span id="edit-mode-icon" class="text-copper">✎</span>
+          <span id="edit-mode-label">Edit Page</span>
+        </button>
+
+        <button id="export-html-btn" type="button" onclick="exportEditedHTML()"
+          class="edit-only-control hidden px-3 py-2 rounded-xl bg-copper text-white hover:opacity-90 text-xs font-mono font-semibold items-center gap-1.5 transition-all"
+          title="Download your updated portfolio as a standalone index.html file">
+          <span>↓ Save HTML</span>
+        </button>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle Daylight Ivory or Obsidian Cleanroom Dark Mode"
+          class="px-3 py-2 rounded-xl hairline bg-paper/70 dark:bg-panelDark hover:border-copper dark:hover:border-copperLight text-xs font-mono flex items-center gap-2 transition-all">
+          <span id="theme-icon" class="text-copper">☀</span>
+          <span id="theme-label" class="hidden sm:inline">Daylight</span>
+        </button>
+
+        <button onclick="openModal('cv-modal')" type="button"
+          class="px-3.5 py-2 rounded-xl bg-obsidian dark:bg-ivory text-ivory dark:text-obsidian hover:bg-copper dark:hover:bg-copper dark:hover:text-white text-xs font-semibold tracking-wide transition-colors">
+          Academic CV
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu"
+          class="md:hidden p-2.5 rounded-xl hairline bg-paper/70 dark:bg-panelDark text-obsidian dark:text-ivory">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden hairline-t bg-ivory dark:bg-cleanroom px-4 pt-3 pb-6 space-y-2">
+      <a href="#education" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-paper dark:hover:bg-panelDark">00. Education Journey</a>
+      <a href="#research" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-paper dark:hover:bg-panelDark">01. PhD Research</a>
+      <a href="#publications" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-paper dark:hover:bg-panelDark">02. Publications & Conferences</a>
+      <a href="#media" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-paper dark:hover:bg-panelDark">03. YouTube (@ExamLeap & @HeySudeshnaSaikia)</a>
+      <a href="#personal" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-paper dark:hover:bg-panelDark">04. Beyond the Lab</a>
+      <a href="#connect" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-paper dark:hover:bg-panelDark">05. Connect & Collaborate</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Floating Edit Mode Toolbar Banner -->
+    <div id="edit-banner" class="hidden sticky top-16 sm:top-20 z-30 bg-copper text-white px-4 py-2.5 shadow-lg">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+        <div class="flex items-center gap-2">
+          <span class="font-bold">✎ LIVE EDIT MODE ACTIVE:</span>
+          <span>Click any text to edit inline, reorder/remove sections, or add new entries.</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="addNewCustomSection()" class="px-3 py-1 rounded-lg bg-obsidian text-white hover:opacity-90 font-semibold">
+            + Add New Section
+          </button>
+          <button type="button" onclick="exportEditedHTML()" class="px-3 py-1 rounded-lg bg-ivory text-obsidian hover:opacity-90 font-semibold">
+            ↓ Download Updated index.html
+          </button>
+          <button type="button" onclick="toggleEditMode()" class="px-2.5 py-1 rounded-lg border border-white/40 hover:bg-white/10">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         2. EDITORIAL HERO & INTERACTIVE MEMRISTOR / FERROELECTRIC LAB
+    ========================================================== -->
+    <section data-editable-section="Hero Introduction" class="py-12 sm:py-20 hairline-b lab-grid relative overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          <!-- Left Editorial Column (7 cols) -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Live Lab Status Pill -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full hairline bg-paper/90 dark:bg-panelDark text-xs font-mono">
+              <span class="relative w-2 h-2 rounded-full bg-copper pulse-ring"></span>
+              <span class="text-slateInk dark:text-zinc-300">PhD Research Scholar • Dept. of Physics, NIT Warangal</span>
+            </div>
+
+            <!-- Portrait + Display Serif Headline Combined -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
+              <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden hairline bg-paper dark:bg-panelDark shrink-0 shadow-editorial dark:shadow-editorialDark group">
+                <img id="profile-portrait"
+                  src="WhatsApp Image 2026-12-09 at 7.27.44 PM.jpeg"
+                  onerror="this.src='https://placehold.co/300x300/111318/FAF9F6?text=Sudeshna+Saikia'"
+                  alt="Sudeshna Saikia portrait"
+                  class="w-full h-full object-cover object-top" />
+                <label for="portrait-upload"
+                  class="absolute inset-0 bg-obsidian/70 text-white font-mono text-[10px] flex items-center justify-center opacity-0 group-hover:opacity-100 cursor-pointer transition-opacity text-center px-1">
+                  Change Photo
+                </label>
+                <input id="portrait-upload" type="file" accept="image/*" onchange="previewLocalPortrait(event)" class="hidden" />
+              </div>
+
+              <h1 class="font-serif text-5xl sm:text-6xl lg:text-[62px] leading-[1.03] tracking-tight">
+                Hi, I’m <span class="italic text-copper">Sudeshna Saikia.</span>
+              </h1>
+            </div>
+
+            <p class="text-base sm:text-lg text-slateInk dark:text-zinc-300 leading-relaxed max-w-2xl">
+              I am an experimental condensed matter physicist researching <strong class="text-obsidian dark:text-white font-semibold">memristors, ferroelectric thin films, and neuromorphic hardware</strong>—engineering nanoscale devices that emulate biological synapses. Beyond the cleanroom, I teach science and exam strategy to thousands of learners on <a href="https://www.youtube.com/@ExamLeap" target="_blank" rel="noopener" class="underline decoration-copper underline-offset-4 hover:text-copper font-medium">@ExamLeap</a> and share travel &amp; PhD diaries on <a href="https://www.youtube.com/@HeySudeshnaSaikia" target="_blank" rel="noopener" class="underline decoration-copper underline-offset-4 hover:text-copper font-medium">@HeySudeshnaSaikia</a>.
+            </p>
+
+            <!-- Primary CTA Row -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#research"
+                class="px-5 py-3 rounded-xl bg-copper text-white font-semibold text-sm hover:bg-obsidian dark:hover:bg-ivory dark:hover:text-obsidian transition-colors">
+                Explore PhD Research
+              </a>
+              <a href="#education"
+                class="px-5 py-3 rounded-xl hairline bg-paper/80 dark:bg-panelDark hover:border-copper font-semibold text-sm transition-colors">
+                Education Journey
+              </a>
+              <a href="#connect"
+                class="px-5 py-3 rounded-xl hairline bg-ivory dark:bg-cleanroom hover:border-copper font-mono text-xs transition-colors">
+                Get in Touch →
+              </a>
+            </div>
+
+            <!-- Quick Credentials Strip -->
+            <div class="grid grid-cols-3 gap-4 pt-4 hairline-t max-w-xl">
+              <div>
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-slateInk dark:text-zinc-400">Affiliation</span>
+                <span class="font-semibold text-xs sm:text-sm mt-0.5 block">NIT Warangal</span>
+              </div>
+              <div>
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-slateInk dark:text-zinc-400">Focus Area</span>
+                <span class="font-semibold text-xs sm:text-sm mt-0.5 block">HZO &amp; Neuromorphics</span>
+              </div>
+              <div>
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-slateInk dark:text-zinc-400">YouTube Media</span>
+                <span class="font-semibold text-xs sm:text-sm mt-0.5 block">170+ Science Videos</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Hysteresis Loop Canvas (5 cols) -->
+          <div class="lg:col-span-5">
+            <!-- Interactive Memristor / Ferroelectric Hysteresis Widget -->
+            <div class="rounded-2xl hairline bg-paper/90 dark:bg-panelDark p-5 sm:p-6 shadow-editorial dark:shadow-editorialDark space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 hairline-b">
+                <div>
+                  <span id="loop-label" class="font-mono text-[10px] uppercase tracking-wider text-copper block">Pinched I–V Hysteresis Loop</span>
+                  <h3 id="schematic-title" class="font-serif text-xl mt-0.5">Pt / Hf<sub>0.5</sub>Zr<sub>0.5</sub>O<sub>2</sub> / TiN Memristor</h3>
+                </div>
+                <div class="flex items-center gap-1 p-1 rounded-xl hairline bg-ivory dark:bg-cleanroom">
+                  <button id="mode-memristor-btn" type="button" onclick="setDeviceMode('memristor')"
+                    class="px-2.5 py-1 rounded-lg bg-copper text-white font-mono text-[10px] font-semibold transition-colors">
+                    Memristor I–V
+                  </button>
+                  <button id="mode-ferroelectric-btn" type="button" onclick="setDeviceMode('ferroelectric')"
+                    class="px-2.5 py-1 rounded-lg text-slateInk dark:text-zinc-300 hover:text-copper font-mono text-[10px] font-semibold transition-colors">
+                    Ferroelectric P–E
+                  </button>
+                </div>
+              </div>
+
+              <!-- Canvas Plot -->
+              <div class="relative w-full h-60 rounded-xl hairline bg-ivory dark:bg-cleanroom overflow-hidden cursor-crosshair">
+                <canvas id="hysteresis-canvas" class="w-full h-full block"></canvas>
+              </div>
+
+              <!-- Live Telemetry & Pulse Controls -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                <div class="flex items-center gap-2">
+                  <span id="voltage-readout" class="font-mono text-xs font-semibold">V = +1.36 V</span>
+                  <span id="state-badge" class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-copper/20 text-copper font-medium">LRS • Conductive</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button id="btn-pulse-pos" type="button" onclick="triggerPulse('potentiate')"
+                    class="px-2.5 py-1 rounded-lg bg-copper text-white font-mono text-[10px] font-semibold hover:opacity-90">
+                    +V SET (LTP)
+                  </button>
+                  <button id="btn-pulse-neg" type="button" onclick="triggerPulse('depress')"
+                    class="px-2.5 py-1 rounded-lg hairline bg-ivory dark:bg-cleanroom hover:border-copper font-mono text-[10px] font-semibold">
+                    -V RESET (LTD)
+                  </button>
+                  <button type="button" onclick="triggerPulse('sweep')"
+                    class="px-2.5 py-1 rounded-lg hairline bg-ivory dark:bg-cleanroom hover:border-copper font-mono text-[10px]" title="Resume continuous sweep">
+                    ↻
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2.5 EDUCATION JOURNEY (EDITORIAL ROAD & RED FERRARI)
+    ========================================================== -->
+    <section id="education" data-editable-section="Education Journey" class="py-16 sm:py-24 hairline-b bg-paper/45 dark:bg-panelDark/30 relative overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
+        
+        <!-- Editorial Section Header matching rest of portfolio -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-copper">00 / Academic Milestones</span>
+            <h2 class="font-serif text-4xl sm:text-5xl tracking-tight">Education Journey</h2>
+            <p class="text-sm sm:text-base text-slateInk dark:text-zinc-300 pt-1">
+              From Assam to NIT Warangal — click any milestone node or steer the Ferrari along my academic timeline.
+            </p>
+          </div>
+
+          <!-- Ferrari Cruise Controls styled with editorial buttons -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="ferrari-play-btn" type="button" onclick="toggleFerrariDrive()"
+              class="px-3.5 py-2 rounded-xl bg-copper text-white hover:bg-obsidian dark:hover:bg-ivory dark:hover:text-obsidian font-mono text-xs font-semibold flex items-center gap-2 transition-colors">
+              <span id="ferrari-play-icon">❚❚</span>
+              <span id="ferrari-play-label">Pause Ferrari</span>
+            </button>
+            <button type="button" onclick="driveFerrariTo(0.09)" class="px-2.5 py-2 rounded-xl hairline bg-ivory dark:bg-panelDark hover:border-copper font-mono text-[11px] transition-colors">2016 Class X</button>
+            <button type="button" onclick="driveFerrariTo(0.26)" class="px-2.5 py-2 rounded-xl hairline bg-ivory dark:bg-panelDark hover:border-copper font-mono text-[11px] transition-colors">2016–18 Class XII</button>
+            <button type="button" onclick="driveFerrariTo(0.44)" class="px-2.5 py-2 rounded-xl hairline bg-ivory dark:bg-panelDark hover:border-copper font-mono text-[11px] transition-colors">2018–21 B.Sc.</button>
+            <button type="button" onclick="driveFerrariTo(0.62)" class="px-2.5 py-2 rounded-xl hairline bg-ivory dark:bg-panelDark hover:border-copper font-mono text-[11px] transition-colors">2021–23 M.Sc.</button>
+            <button type="button" onclick="driveFerrariTo(0.80)" class="px-2.5 py-2 rounded-xl hairline bg-ivory dark:bg-panelDark hover:border-copper font-mono text-[11px] transition-colors">2023–25 PGT</button>
+            <button type="button" onclick="driveFerrariTo(0.96)" class="px-2.5 py-2 rounded-xl hairline bg-copper/15 border-copper text-copper font-mono text-[11px] font-semibold transition-colors">Dec 2025–Now • PhD</button>
+          </div>
+        </div>
+
+        <!-- Editorial Card Container with Lab Grid & Adaptive Light/Dark SVG Road (No Horizontal Scroll) -->
+        <div class="rounded-2xl hairline bg-ivory dark:bg-panelDark lab-grid p-3 sm:p-5 shadow-editorial dark:shadow-editorialDark">
+          <div class="w-full max-w-5xl mx-auto relative select-none">
+            <svg id="education-road-svg" viewBox="0 0 1120 420" class="w-full h-auto block overflow-visible">
+              <defs>
+                <!-- Copper Glow Filter for Road -->
+                <filter id="copperGlow" x="-20%" y="-40%" width="140%" height="180%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+
+                <!-- Node Glow -->
+                <filter id="nodeGlow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="3" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+
+                <!-- Ferrari Headlight Cone Gradient -->
+                <linearGradient id="headlightGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+                  <stop offset="0%" stop-color="#FDE047" stop-opacity="0.65" />
+                  <stop offset="100%" stop-color="#C85A32" stop-opacity="0" />
+                </linearGradient>
+
+                <!-- Editorial Copper Road Gradient -->
+                <linearGradient id="roadEditorialGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#94A3B8" />
+                  <stop offset="25%" stop-color="#C85A32" />
+                  <stop offset="65%" stop-color="#E07A54" />
+                  <stop offset="100%" stop-color="#C85A32" />
+                </linearGradient>
+              </defs>
+
+              <!-- ================= TOP MILESTONE CARDS (3 Cards: Stops 1, 3, 5) ================= -->
+              <!-- Card 1: 2016 Class X (Above Node x=140, y=288) -->
+              <g class="cursor-pointer group" onclick="driveFerrariTo(0.09)">
+                <line x1="140" y1="132" x2="140" y2="278" class="stroke-obsidian/30 dark:stroke-white/35" stroke-width="1.75" stroke-dasharray="3 3" />
+                <rect x="10" y="26" width="260" height="106" rx="16" class="fill-paper dark:fill-cleanroom stroke-obsidian/15 dark:stroke-white/15 group-hover:stroke-copper transition-colors" stroke-width="1.2" />
+                <text x="140" y="68" text-anchor="middle" fill="#C85A32" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="600">Class X (High School)</text>
+                <text x="140" y="94" text-anchor="middle" class="fill-obsidian dark:fill-ivory" font-family="'Instrument Serif', Georgia, serif" font-size="19">Jorhat Govt. Girls H.S. &amp; M.P. School</text>
+              </g>
+
+              <!-- Card 3: 2018-2021 B.Sc. (Above Node x=495, y=234) -->
+              <g class="cursor-pointer group" onclick="driveFerrariTo(0.44)">
+                <line x1="495" y1="132" x2="495" y2="224" class="stroke-obsidian/30 dark:stroke-white/35" stroke-width="1.75" stroke-dasharray="3 3" />
+                <rect x="355" y="26" width="280" height="106" rx="16" class="fill-paper dark:fill-cleanroom stroke-obsidian/15 dark:stroke-white/15 group-hover:stroke-copper transition-colors" stroke-width="1.2" />
+                <text x="495" y="68" text-anchor="middle" fill="#C85A32" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="600">B.Sc. in Physics (Honours)</text>
+                <text x="495" y="94" text-anchor="middle" class="fill-obsidian dark:fill-ivory" font-family="'Instrument Serif', Georgia, serif" font-size="19">Assam Science and Technology University</text>
+              </g>
+
+              <!-- Card 5: 2023-2025 PGT, Jnan Bikash Vidyapith (Above Node x=845, y=184) -->
+              <g class="cursor-pointer group" onclick="driveFerrariTo(0.80)">
+                <line x1="845" y1="132" x2="845" y2="174" class="stroke-obsidian/30 dark:stroke-white/35" stroke-width="1.75" stroke-dasharray="3 3" />
+                <rect x="715" y="26" width="260" height="106" rx="16" class="fill-paper dark:fill-cleanroom stroke-obsidian/15 dark:stroke-white/15 group-hover:stroke-copper transition-colors" stroke-width="1.2" />
+                <text x="845" y="68" text-anchor="middle" fill="#C85A32" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="600">PGT (Physics)</text>
+                <text x="845" y="94" text-anchor="middle" class="fill-obsidian dark:fill-ivory" font-family="'Instrument Serif', Georgia, serif" font-size="20">Jnan Bikash Vidyapith</text>
+              </g>
+
+              <!-- ================= BOTTOM MILESTONE CARDS (3 Cards: Stops 2, 4, 6) ================= -->
+              <!-- Card 2: 2016-2018 Higher Secondary (Below Node x=315, y=262) -->
+              <g class="cursor-pointer group" onclick="driveFerrariTo(0.26)">
+                <line x1="315" y1="272" x2="315" y2="308" class="stroke-obsidian/30 dark:stroke-white/35" stroke-width="1.75" stroke-dasharray="3 3" />
+                <rect x="185" y="308" width="260" height="102" rx="16" class="fill-paper dark:fill-cleanroom stroke-obsidian/15 dark:stroke-white/15 group-hover:stroke-copper transition-colors" stroke-width="1.2" />
+                <text x="315" y="350" text-anchor="middle" fill="#C85A32" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="600">Higher Secondary (Class XII)</text>
+                <text x="315" y="376" text-anchor="middle" class="fill-obsidian dark:fill-ivory" font-family="'Instrument Serif', Georgia, serif" font-size="20">Valley High Academy, Jorhat</text>
+              </g>
+
+              <!-- Card 4: 2021-2023 M.Sc. Gold Medalist (Below Node x=670, y=208) -->
+              <g class="cursor-pointer group" onclick="driveFerrariTo(0.62)">
+                <line x1="670" y1="218" x2="670" y2="308" class="stroke-obsidian/30 dark:stroke-white/35" stroke-width="1.75" stroke-dasharray="3 3" />
+                <rect x="530" y="308" width="280" height="102" rx="16" class="fill-paper dark:fill-cleanroom stroke-obsidian/15 dark:stroke-white/15 group-hover:stroke-copper transition-colors" stroke-width="1.2" />
+                <text x="670" y="350" text-anchor="middle" fill="#C85A32" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="600">M.Sc. Physics • University Gold Medal</text>
+                <text x="670" y="376" text-anchor="middle" class="fill-obsidian dark:fill-ivory" font-family="'Instrument Serif', Georgia, serif" font-size="19">Assam Science and Technology University</text>
+              </g>
+
+              <!-- Card 6: Dec 2025 - Now Ph.D. in Physics (Below Node x=1005, y=160) -->
+              <g class="cursor-pointer group" onclick="driveFerrariTo(0.96)">
+                <line x1="1005" y1="170" x2="1005" y2="308" class="stroke-copper/65" stroke-width="1.75" stroke-dasharray="3 3" />
+                <rect x="860" y="308" width="250" height="102" rx="16" class="fill-paper dark:fill-cleanroom stroke-copper/50 group-hover:stroke-copper transition-colors" stroke-width="1.4" />
+                <text x="985" y="350" text-anchor="middle" fill="#C85A32" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="600">Ph.D. in Physics • Current</text>
+                <text x="985" y="376" text-anchor="middle" class="fill-obsidian dark:fill-ivory" font-family="'Instrument Serif', Georgia, serif" font-size="19.5">NIT Warangal</text>
+              </g>
+
+              <!-- ================= ASPHALT ROAD & COPPER CURVE ================= -->
+              <!-- Road Base Track -->
+              <path d="M 45 316 C 140 278, 225 276, 315 262 C 405 246, 450 238, 495 234 C 585 224, 625 214, 670 208 C 760 196, 805 189, 845 184 C 925 174, 975 166, 1045 154"
+                fill="none" class="stroke-obsidian/10 dark:stroke-white/10" stroke-width="20" stroke-linecap="round" />
+
+              <!-- Glowing Copper Road Path -->
+              <path id="journey-road-path"
+                d="M 45 316 C 140 278, 225 276, 315 262 C 405 246, 450 238, 495 234 C 585 224, 625 214, 670 208 C 760 196, 805 189, 845 184 C 925 174, 975 166, 1045 154"
+                fill="none" stroke="url(#roadEditorialGrad)" stroke-width="4.5" stroke-linecap="round" filter="url(#copperGlow)" />
+
+              <!-- Dashed Center Road Line -->
+              <path d="M 45 316 C 140 278, 225 276, 315 262 C 405 246, 450 238, 495 234 C 585 224, 625 214, 670 208 C 760 196, 805 189, 845 184 C 925 174, 975 166, 1045 154"
+                fill="none" class="stroke-ivory/80 dark:stroke-white/50" stroke-width="1.2" stroke-dasharray="6 8" stroke-linecap="round" />
+
+              <!-- ================= ROAD NODES & YEAR PILLS ================= -->
+              <!-- Node 0: Assam -->
+              <g class="cursor-pointer" onclick="driveFerrariTo(0.0)">
+                <circle cx="45" cy="316" r="13" fill="rgba(200,90,50,0.16)" />
+                <circle cx="45" cy="316" r="7.5" class="fill-ivory dark:fill-cleanroom" stroke="#C85A32" stroke-width="2.5" filter="url(#nodeGlow)" />
+                <circle cx="45" cy="316" r="2.8" fill="#C85A32" />
+                <rect x="11" y="334" width="68" height="22" rx="11" class="fill-paper dark:fill-cleanroom stroke-obsidian/15 dark:stroke-white/15" />
+                <text x="45" y="349" text-anchor="middle" class="fill-obsidian dark:fill-ivory" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600">Assam</text>
+              </g>
+
+              <!-- Node 1: 2016 -->
+              <g class="cursor-pointer" onclick="driveFerrariTo(0.09)">
+                <circle cx="140" cy="288" r="8.5" class="fill-ivory dark:fill-cleanroom" stroke="#C85A32" stroke-width="3" filter="url(#nodeGlow)" />
+                <circle cx="140" cy="288" r="3" fill="#C85A32" />
+                <rect x="104" y="305" width="72" height="22" rx="11" class="fill-paper dark:fill-cleanroom stroke-obsidian/15 dark:stroke-white/15" />
+                <text x="140" y="320" text-anchor="middle" class="fill-obsidian dark:fill-ivory" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600">2016</text>
+              </g>
+
+              <!-- Node 2: 2016 - 2018 -->
+              <g class="cursor-pointer" onclick="driveFerrariTo(0.26)">
+                <rect x="261" y="224" width="108" height="22" rx="11" class="fill-paper dark:fill-cleanroom stroke-obsidian/15 dark:stroke-white/15" />
+                <text x="315" y="239" text-anchor="middle" class="fill-obsidian dark:fill-ivory" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600">2016 – 2018</text>
+                <circle cx="315" cy="262" r="8.5" class="fill-ivory dark:fill-cleanroom" stroke="#C85A32" stroke-width="3" filter="url(#nodeGlow)" />
+                <circle cx="315" cy="262" r="3" fill="#C85A32" />
+              </g>
+
+              <!-- Node 3: 2018 - 2021 -->
+              <g class="cursor-pointer" onclick="driveFerrariTo(0.44)">
+                <circle cx="495" cy="234" r="8.5" class="fill-ivory dark:fill-cleanroom" stroke="#C85A32" stroke-width="3" filter="url(#nodeGlow)" />
+                <circle cx="495" cy="234" r="3" fill="#C85A32" />
+                <rect x="441" y="251" width="108" height="22" rx="11" class="fill-paper dark:fill-cleanroom stroke-obsidian/15 dark:stroke-white/15" />
+                <text x="495" y="266" text-anchor="middle" class="fill-obsidian dark:fill-ivory" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600">2018 – 2021</text>
+              </g>
+
+              <!-- Node 4: 2021 - 2023 -->
+              <g class="cursor-pointer" onclick="driveFerrariTo(0.62)">
+                <rect x="616" y="170" width="108" height="22" rx="11" class="fill-paper dark:fill-cleanroom stroke-obsidian/15 dark:stroke-white/15" />
+                <text x="670" y="185" text-anchor="middle" class="fill-obsidian dark:fill-ivory" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600">2021 – 2023</text>
+                <circle cx="670" cy="208" r="8.5" class="fill-ivory dark:fill-cleanroom" stroke="#C85A32" stroke-width="3" filter="url(#nodeGlow)" />
+                <circle cx="670" cy="208" r="3" fill="#C85A32" />
+              </g>
+
+              <!-- Node 5: 2023 - 2025 PGT -->
+              <g class="cursor-pointer" onclick="driveFerrariTo(0.80)">
+                <circle cx="845" cy="184" r="8.5" class="fill-ivory dark:fill-cleanroom" stroke="#C85A32" stroke-width="3" filter="url(#nodeGlow)" />
+                <circle cx="845" cy="184" r="3" fill="#C85A32" />
+                <rect x="791" y="201" width="108" height="22" rx="11" class="fill-paper dark:fill-cleanroom stroke-obsidian/15 dark:stroke-white/15" />
+                <text x="845" y="216" text-anchor="middle" class="fill-obsidian dark:fill-ivory" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600">2023 – 2025</text>
+              </g>
+
+              <!-- Node 6: DEC 2025 - NOW (PhD in Physics, NIT Warangal) -->
+              <g class="cursor-pointer" onclick="driveFerrariTo(0.96)">
+                <rect x="945" y="122" width="120" height="22" rx="11" fill="rgba(200,90,50,0.16)" stroke="#C85A32" stroke-width="1.2" />
+                <text x="1005" y="137" text-anchor="middle" fill="#C85A32" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">DEC 2025 – NOW</text>
+                <circle cx="1005" cy="160" r="13" fill="rgba(200,90,50,0.2)" />
+                <circle cx="1005" cy="160" r="8.5" class="fill-ivory dark:fill-cleanroom" stroke="#C85A32" stroke-width="3" filter="url(#nodeGlow)" />
+                <circle cx="1005" cy="160" r="3" fill="#C85A32" />
+              </g>
+
+              <!-- ================= ANIMATED RED FERRARI ================= -->
+              <g id="red-ferrari" transform="translate(45, 316)">
+                <!-- Headlight Beam Cone -->
+                <polygon points="24,-7 68,-17 68,2 24,-5" fill="url(#headlightGrad)" />
+                <!-- Ground Shadow -->
+                <ellipse cx="0" cy="-2" rx="23" ry="3.5" fill="rgba(0,0,0,0.35)" />
+                <!-- Rosso Corsa Ferrari Body -->
+                <path d="M -24 -6 L -22 -12 L -11 -13 L -4 -18 L 8 -18 L 15 -12 L 24 -10 L 26 -6 L 23 -5 L -23 -5 Z"
+                  fill="#E10600" stroke="#991B1B" stroke-width="0.9" />
+                <!-- Rear Spoiler Wing -->
+                <path d="M -25 -12 L -28 -16 L -21 -15 Z" fill="#B91C1C" />
+                <!-- Tinted Aerodynamic Cabin Glass -->
+                <path d="M -9 -13 L -3 -18 L 8 -18 L 13 -13 Z" fill="#111318" />
+                <!-- Side Air Intake & Gold Scuderia Shield -->
+                <path d="M -2 -11 L 6 -11 L 4 -7 L -3 -7 Z" fill="#7F1D1D" />
+                <circle cx="9" cy="-11" r="1.4" fill="#FACC15" />
+                <!-- Headlight & Taillight Glow -->
+                <circle cx="25.5" cy="-7.5" r="1.7" fill="#FEF08A" />
+                <circle cx="-24.5" cy="-8" r="1.6" fill="#FF4D4D" />
+                <!-- Alloy Wheels -->
+                <circle cx="-15" cy="-5" r="4.6" fill="#111318" stroke="#94A3B8" stroke-width="1.3" />
+                <circle cx="-15" cy="-5" r="1.8" fill="#FAF9F6" />
+                <circle cx="15" cy="-5" r="4.6" fill="#111318" stroke="#94A3B8" stroke-width="1.3" />
+                <circle cx="15" cy="-5" r="1.8" fill="#FAF9F6" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. INTERACTIVE PHD RESEARCH & FERROELECTRICS LAB
+    ========================================================== -->
+    <section id="research" data-editable-section="PhD Research & Ferroelectrics" class="py-16 sm:py-24 hairline-b">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        
+        <!-- Editorial Section Header -->
+        <div class="space-y-2 max-w-3xl">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-copper">01 / Doctoral Research • NIT Warangal</span>
+          <h2 class="font-serif text-4xl sm:text-5xl tracking-tight">Memristors, Ferroelectrics &amp; Neuromorphic Hardware</h2>
+          <p class="text-sm sm:text-base text-slateInk dark:text-zinc-300 pt-1 leading-relaxed">
+            Supervised by <strong class="text-obsidian dark:text-white">Prof. Hitesh Borkar</strong> in the Electroceramics &amp; Device Physics Group, my doctoral work explores how nanoscale oxide and ferroelectric thin films remember past electrical stimuli—bridging condensed matter physics with brain-inspired computing.
+          </p>
+        </div>
+
+        <!-- Two-Column Explainer: What is a Memristor & Why Do We Need It? + Interactive Ferroelectric Dipole Simulator -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          
+          <!-- Left: Why Memristors Matter (6 cols) -->
+          <div class="lg:col-span-6 rounded-2xl hairline bg-paper/75 dark:bg-panelDark p-6 sm:p-7 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-copper">
+                <span>Primer</span>
+                <span>•</span>
+                <span>The 4th Fundamental Circuit Element</span>
+              </div>
+              <h3 class="font-serif text-3xl">What is a Memristor &amp; Why Do We Need It?</h3>
+              <p class="text-sm text-slateInk dark:text-zinc-300 leading-relaxed">
+                Coined from <em>memory + resistor</em>, a <strong class="text-obsidian dark:text-white">memristor</strong> is a two-terminal nanoscale device whose electrical resistance depends on the history of voltage applied across it—and retains that state even after power is turned off.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div class="p-3.5 rounded-xl hairline bg-ivory dark:bg-cleanroom">
+                <span class="font-mono text-[10px] uppercase text-copper block mb-1">01 • Von Neumann Bottleneck</span>
+                <p class="text-xs text-slateInk dark:text-zinc-300 leading-relaxed">
+                  Conventional computers waste massive energy shuttling data between separate CPU and memory chips. Memristors compute <strong>directly inside memory</strong>.
+                </p>
+              </div>
+              <div class="p-3.5 rounded-xl hairline bg-ivory dark:bg-cleanroom">
+                <span class="font-mono text-[10px] uppercase text-copper block mb-1">02 • Artificial Synapses</span>
+                <p class="text-xs text-slateInk dark:text-zinc-300 leading-relaxed">
+                  Analog conductance tuning mimics biological synaptic strengthening (<code class="text-copper">LTP</code>) and weakening (<code class="text-copper">LTD</code>) at femtojoule energy scales.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Ferroelectric Hf0.5Zr0.5O2 Dipole Simulator (6 cols) -->
+          <div class="lg:col-span-6 rounded-2xl hairline bg-paper/75 dark:bg-panelDark p-6 sm:p-7 flex flex-col justify-between space-y-5">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-copper">Ferroelectric Physics</span>
+                <span id="dipole-state-label" class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-copper/15 text-copper font-medium">+Pr Remnant State</span>
+              </div>
+              <h3 class="font-serif text-3xl">Inside Ferroelectric Hf<sub>0.5</sub>Zr<sub>0.5</sub>O<sub>2</sub></h3>
+              <p class="text-xs sm:text-sm text-slateInk dark:text-zinc-300 leading-relaxed">
+                In non-centrosymmetric orthorhombic (<span class="font-mono text-xs">Pca2<sub>1</sub></span>) HZO thin films, oxygen ions shift off-center to create a reversible spontaneous polarization (<span class="font-mono text-xs">±P<sub>r</sub></span>) that modulates tunneling barriers without filament breakdown.
+              </p>
+            </div>
+
+            <!-- Interactive Lattice Visualization -->
+            <div class="rounded-xl hairline bg-ivory dark:bg-cleanroom p-4 space-y-3">
+              <div class="flex items-center justify-between font-mono text-[11px] text-slateInk dark:text-zinc-400">
+                <span>Applied Electric Field (E)</span>
+                <span id="efield-val" class="text-copper font-semibold">+1.5 MV/cm</span>
+              </div>
+
+              <!-- 12 Polar Unit Cells Grid -->
+              <div id="dipole-grid" class="grid grid-cols-6 gap-2 py-2 justify-items-center"></div>
+
+              <!-- Interactive E-Field Slider + Preset Buttons -->
+              <div class="space-y-2 pt-1">
+                <input id="efield-slider" type="range" min="-100" max="100" value="75" oninput="updateDipoleField(this.value)"
+                  aria-label="Applied Electric Field across Ferroelectric HZO"
+                  class="w-full accent-[#C85A32] cursor-pointer" />
+                <div class="flex items-center justify-between gap-2">
+                  <button type="button" onclick="setDipolePreset(-85)"
+                    class="px-2.5 py-1 rounded-lg hairline bg-paper dark:bg-panelDark hover:border-copper font-mono text-[10px]">
+                    Pole -Pr (-1.7 MV/cm)
+                  </button>
+                  <button type="button" onclick="setDipolePreset(0)"
+                    class="px-2.5 py-1 rounded-lg hairline bg-paper dark:bg-panelDark hover:border-copper font-mono text-[10px]">
+                    Coercive Field (Ec)
+                  </button>
+                  <button type="button" onclick="setDipolePreset(85)"
+                    class="px-2.5 py-1 rounded-lg hairline bg-paper dark:bg-panelDark hover:border-copper font-mono text-[10px]">
+                    Pole +Pr (+1.7 MV/cm)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Interactive 3-Pillar Thesis Track Explorer -->
+        <div class="rounded-2xl hairline bg-paper/75 dark:bg-panelDark p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 hairline-b">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-copper block">Interactive Thesis Explorer</span>
+              <h3 class="font-serif text-2xl sm:text-3xl mt-0.5">Select a Research Track to Inspect Device Stack &amp; Toolkit</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="selectResearchTrack(0)"
+                class="track-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-obsidian text-ivory dark:bg-ivory dark:text-obsidian transition-colors">
+                01. Ferroelectric HZO
+              </button>
+              <button type="button" onclick="selectResearchTrack(1)"
+                class="track-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold hairline bg-ivory dark:bg-cleanroom hover:border-copper transition-colors">
+                02. γ-Polymer / 2D
+              </button>
+              <button type="button" onclick="selectResearchTrack(2)"
+                class="track-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold hairline bg-ivory dark:bg-cleanroom hover:border-copper transition-colors">
+                03. Ta2O5/WS2 Opto
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Track Content -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <span id="track-tag" class="font-mono text-xs text-copper uppercase tracking-wider block">Ferroelectric Tunnel Junctions &amp; FTJ Synapses</span>
+              <h4 id="track-title" class="font-serif text-3xl sm:text-4xl">Hf<sub>0.5</sub>Zr<sub>0.5</sub>O<sub>2</sub> Ferroelectric Memristors</h4>
+              <p id="track-summary" class="text-sm text-slateInk dark:text-zinc-300 leading-relaxed"></p>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <div class="p-3.5 rounded-xl hairline bg-ivory dark:bg-cleanroom">
+                  <span class="font-mono text-[10px] uppercase text-copper block mb-1">Key Physical Phenomena</span>
+                  <p id="track-phenomena" class="text-xs font-medium leading-relaxed"></p>
+                </div>
+                <div class="p-3.5 rounded-xl hairline bg-ivory dark:bg-cleanroom">
+                  <span class="font-mono text-[10px] uppercase text-copper block mb-1">Characterization Suite</span>
+                  <p id="track-tools" class="text-xs font-medium leading-relaxed"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Layer-by-Layer Device Stack Diagram -->
+            <div class="lg:col-span-5">
+              <div class="rounded-xl hairline bg-ivory dark:bg-cleanroom p-5 space-y-2.5">
+                <div class="flex items-center justify-between font-mono text-[11px] text-slateInk dark:text-zinc-400 pb-2 hairline-b">
+                  <span>Crossbar Thin-Film Stack</span>
+                  <span id="track-thickness" class="text-copper">Active Layer: ~10 nm</span>
+                </div>
+                <div id="track-stack-visual" class="space-y-2 pt-1"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. PUBLICATIONS, CONFERENCES & WORKSHOPS LEDGER
+    ========================================================== -->
+    <section id="publications" data-editable-section="Publications & Conferences" class="py-16 sm:py-24 hairline-b bg-paper/45 dark:bg-panelDark/30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-copper">02 / Scholarly Output</span>
+            <h2 class="font-serif text-4xl sm:text-5xl tracking-tight">Publications, Conferences &amp; Workshops</h2>
+            <p class="text-sm sm:text-base text-slateInk dark:text-zinc-300 pt-1">
+              Ongoing manuscripts, symposium presentations, and hands-on cleanroom/characterization workshops in thin-film physics and neuromorphic electronics.
+            </p>
+          </div>
+
+          <!-- Filter Buttons + Add Entry Button in Edit Mode -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openModal('add-entry-modal')"
+              class="edit-only-control hidden px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-copper text-white hover:opacity-90 transition-colors">
+              + Add Entry
+            </button>
+            <button type="button" onclick="filterEntries('all', this)"
+              class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-mono font-medium bg-obsidian text-ivory dark:bg-ivory dark:text-obsidian transition-colors">
+              All
+            </button>
+            <button type="button" onclick="filterEntries('publication', this)"
+              class="filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-medium hairline bg-ivory dark:bg-panelDark hover:border-copper transition-colors">
+              Manuscripts
+            </button>
+            <button type="button" onclick="filterEntries('conference', this)"
+              class="filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-medium hairline bg-ivory dark:bg-panelDark hover:border-copper transition-colors">
+              Conferences
+            </button>
+            <button type="button" onclick="filterEntries('workshop', this)"
+              class="filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-medium hairline bg-ivory dark:bg-panelDark hover:border-copper transition-colors">
+              Workshops
+            </button>
+          </div>
+        </div>
+
+        <!-- Ledger Cards -->
+        <div id="entries-ledger" class="space-y-4">
+          
+          <!-- Entry 1: Publication -->
+          <article data-category="publication" class="entry-card rounded-2xl hairline bg-ivory dark:bg-panelDark p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                <span class="px-2.5 py-0.5 rounded-full bg-copper/15 text-copper font-semibold">UNDER REVIEW</span>
+                <span class="text-slateInk dark:text-zinc-400">Radiation Physics and Chemistry • Polymer / 2D Nanocomposites</span>
+              </div>
+              <h3 class="font-serif text-2xl">Gamma-irradiation-mediated interfacial engineering and dielectric percolation in flexible PVDF-MoS<sub>2</sub> nanocomposites</h3>
+              <p class="text-xs sm:text-sm text-slateInk dark:text-zinc-300">
+                <strong class="text-obsidian dark:text-white">S. Saikia</strong> et al. • Department of Physics, NIT Warangal
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 self-start sm:self-center">
+              <button type="button" onclick="copyCitation('Saikia, S., et al. Gamma-irradiation-mediated interfacial engineering and dielectric percolation in flexible PVDF-MoS2 nanocomposites. Under review, Radiation Physics and Chemistry.')"
+                class="px-3.5 py-2 rounded-xl hairline bg-paper/80 dark:bg-cleanroom hover:border-copper font-mono text-xs">
+                Copy Citation
+              </button>
+              <button type="button" onclick="removeClosestItem(this, '.entry-card')"
+                class="edit-only-control hidden px-2.5 py-2 rounded-xl bg-red-600/15 text-red-600 dark:text-red-400 hover:bg-red-600 hover:text-white font-mono text-xs" title="Delete entry">
+                ✕
+              </button>
+            </div>
+          </article>
+
+          <!-- Entry 2: Publication -->
+          <article data-category="publication" class="entry-card rounded-2xl hairline bg-ivory dark:bg-panelDark p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                <span class="px-2.5 py-0.5 rounded-full bg-copper/15 text-copper font-semibold">IN PREPARATION</span>
+                <span class="text-slateInk dark:text-zinc-400">Thin-Film Ferroelectrics &amp; Neuromorphics</span>
+              </div>
+              <h3 class="font-serif text-2xl">Annealing Time-Dependent Resistive Switching in Hf<sub>0.5</sub>Zr<sub>0.5</sub>O<sub>2</sub> Thin Films for Neuromorphic Applications</h3>
+              <p class="text-xs sm:text-sm text-slateInk dark:text-zinc-300">
+                <strong class="text-obsidian dark:text-white">S. Saikia</strong> et al. • Department of Physics, NIT Warangal
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 self-start sm:self-center">
+              <button type="button" onclick="copyCitation('Saikia, S., et al. Annealing Time-Dependent Resistive Switching in Hf0.5Zr0.5O2 Thin Films for Neuromorphic Applications. In preparation, NIT Warangal.')"
+                class="px-3.5 py-2 rounded-xl hairline bg-paper/80 dark:bg-cleanroom hover:border-copper font-mono text-xs">
+                Copy Citation
+              </button>
+              <button type="button" onclick="removeClosestItem(this, '.entry-card')"
+                class="edit-only-control hidden px-2.5 py-2 rounded-xl bg-red-600/15 text-red-600 dark:text-red-400 hover:bg-red-600 hover:text-white font-mono text-xs" title="Delete entry">
+                ✕
+              </button>
+            </div>
+          </article>
+
+          <!-- Entry 3: Conference -->
+          <article data-category="conference" class="entry-card rounded-2xl hairline bg-ivory dark:bg-panelDark p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                <span class="px-2.5 py-0.5 rounded-full hairline text-obsidian dark:text-zinc-200 font-semibold">POSTER PRESENTATION</span>
+                <span class="text-slateInk dark:text-zinc-400">3–4 July 2026 • IIT Guwahati</span>
+              </div>
+              <h3 class="font-serif text-2xl">National Conference on Emerging Materials for Next Generation Photonics and Optoelectronics (EMPO-2026)</h3>
+              <p class="text-xs sm:text-sm text-slateInk dark:text-zinc-300">
+                Indian Institute of Technology Guwahati • Poster Presentation on functional electronic and memristive materials.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 self-start sm:self-center">
+              <span class="font-mono text-xs px-3 py-1.5 rounded-xl bg-paper dark:bg-cleanroom hairline">
+                IIT Guwahati
+              </span>
+              <button type="button" onclick="removeClosestItem(this, '.entry-card')"
+                class="edit-only-control hidden px-2.5 py-2 rounded-xl bg-red-600/15 text-red-600 dark:text-red-400 hover:bg-red-600 hover:text-white font-mono text-xs" title="Delete entry">
+                ✕
+              </button>
+            </div>
+          </article>
+
+          <!-- Entry 4: Workshop -->
+          <article data-category="workshop" class="entry-card rounded-2xl hairline bg-ivory dark:bg-panelDark p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                <span class="px-2.5 py-0.5 rounded-full bg-copper/15 text-copper font-semibold">SELECTED PARTICIPANT • 2026</span>
+                <span class="text-slateInk dark:text-zinc-400">CeNSE, IISc Bengaluru</span>
+              </div>
+              <h3 class="font-serif text-2xl">CeNSE INUP i2i II Foundation Program on “Semiconductor Fabrication &amp; Characterization”</h3>
+              <p class="text-xs sm:text-sm text-slateInk dark:text-zinc-300">
+                Centre for Nano Science and Engineering (CeNSE), Indian Institute of Science (IISc) Bengaluru.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 self-start sm:self-center">
+              <span class="font-mono text-xs px-3 py-1.5 rounded-xl bg-paper dark:bg-cleanroom hairline">
+                IISc Bengaluru
+              </span>
+              <button type="button" onclick="removeClosestItem(this, '.entry-card')"
+                class="edit-only-control hidden px-2.5 py-2 rounded-xl bg-red-600/15 text-red-600 dark:text-red-400 hover:bg-red-600 hover:text-white font-mono text-xs" title="Delete entry">
+                ✕
+              </button>
+            </div>
+          </article>
+
+          <!-- Entry 5: Fellowship -->
+          <article data-category="workshop" class="entry-card rounded-2xl hairline bg-ivory dark:bg-panelDark p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                <span class="px-2.5 py-0.5 rounded-full bg-copper/15 text-copper font-semibold">FELLOWSHIP &amp; HONOUR</span>
+                <span class="text-slateInk dark:text-zinc-400">Academic Distinction</span>
+              </div>
+              <h3 class="font-serif text-2xl">Focus Area Summer Research Fellowship (FASRF) &amp; ASTU University Gold Medal</h3>
+              <p class="text-xs sm:text-sm text-slateInk dark:text-zinc-300">
+                Awarded University Gold Medal in M.Sc. Physics (Assam Science and Technology University) and selected for FASRF.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 self-start sm:self-center">
+              <span class="font-mono text-xs px-3 py-1.5 rounded-xl bg-paper dark:bg-cleanroom hairline">
+                Gold Medalist
+              </span>
+              <button type="button" onclick="removeClosestItem(this, '.entry-card')"
+                class="edit-only-control hidden px-2.5 py-2 rounded-xl bg-red-600/15 text-red-600 dark:text-red-400 hover:bg-red-600 hover:text-white font-mono text-xs" title="Delete entry">
+                ✕
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. SCIENCE EDUCATION & CREATOR CHANNELS (@ExamLeap & @HeySudeshnaSaikia)
+    ========================================================== -->
+    <section id="media" data-editable-section="Science Media & YouTube" class="py-16 sm:py-24 hairline-b">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Editorial Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div class="space-y-2 max-w-2xl">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-copper">03 / YouTube &amp; Digital Storytelling</span>
+            <h2 class="font-serif text-4xl sm:text-5xl tracking-tight">Teaching &amp; Storytelling Across Two Channels</h2>
+            <p class="text-sm sm:text-base text-slateInk dark:text-zinc-300 pt-1">
+              Beyond the cleanroom, I run two distinct YouTube spaces: <strong class="text-obsidian dark:text-white">@ExamLeap</strong> for structured science MCQs, Assam &amp; B.Ed exam strategy, and digital study guides; and <strong class="text-obsidian dark:text-white">@HeySudeshnaSaikia</strong> for peaceful travel vlogs and life as a PhD researcher.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <a href="https://www.youtube.com/@ExamLeap" target="_blank" rel="noopener"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian dark:bg-ivory text-ivory dark:text-obsidian hover:bg-copper dark:hover:bg-copper dark:hover:text-white text-xs font-semibold tracking-wide transition-colors">
+              <span>@ExamLeap</span>
+              <span>↗</span>
+            </a>
+            <a href="https://www.youtube.com/@HeySudeshnaSaikia" target="_blank" rel="noopener"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl hairline bg-paper dark:bg-panelDark hover:border-copper text-xs font-semibold tracking-wide transition-colors">
+              <span>@HeySudeshnaSaikia</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3 Video & Publication Pillar Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Pillar Card 1: @ExamLeap General Science & Physics -->
+          <div class="group rounded-2xl hairline bg-paper/70 dark:bg-panelDark overflow-hidden flex flex-col justify-between hover:border-copper transition-all">
+            <div>
+              <!-- Custom Illustrated Thumbnail SVG -->
+              <div class="aspect-video bg-obsidian relative overflow-hidden p-5 flex flex-col justify-between">
+                <svg class="absolute inset-0 w-full h-full opacity-80 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 400 225" fill="none">
+                  <rect width="400" height="225" fill="#111318" />
+                  <circle cx="310" cy="60" r="95" fill="#C85A32" fill-opacity="0.14" />
+                  <!-- Atomic Orbitals & Science Wave -->
+                  <ellipse cx="200" cy="115" rx="95" ry="34" transform="rotate(-24 200 115)" stroke="#FAF9F6" stroke-width="1.75" stroke-opacity="0.75" />
+                  <ellipse cx="200" cy="115" rx="95" ry="34" transform="rotate(24 200 115)" stroke="#E07A54" stroke-width="1.75" />
+                  <circle cx="200" cy="115" r="10" fill="#C85A32" />
+                  <circle cx="272" cy="82" r="5" fill="#FAF9F6" />
+                </svg>
+                <div class="relative z-10 flex items-center justify-between">
+                  <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-copper text-white">@ExamLeap</span>
+                  <span class="font-mono text-[11px] text-ivory/80">General Science</span>
+                </div>
+                <div class="relative z-10">
+                  <p class="font-serif italic text-xl text-ivory">100+ General Science MCQs &amp; Physics Concepts</p>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-2.5">
+                <h3 class="font-serif text-2xl">General Science &amp; Physics</h3>
+                <p class="text-sm text-slateInk dark:text-zinc-300 leading-relaxed">
+                  High-yield Physics &amp; Biology MCQ breakdowns, scientist &amp; invention shorts, and conceptual explanations tailored for B.Ed, DHS, DME, ADRE, and TET aspirants.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6">
+              <button type="button" onclick="openVideoPreview('@ExamLeap: General Science & Physics Series', 'Featuring 100+ explained Physics & Biology MCQs, atomic physics drills, and quick #Shorts on key scientific inventions for competitive exam aspirants.', 'https://www.youtube.com/@ExamLeap')"
+                class="w-full py-2.5 px-4 rounded-xl hairline bg-ivory dark:bg-cleanroom hover:border-copper text-xs font-mono font-semibold flex items-center justify-between transition-colors">
+                <span>Explore @ExamLeap Science</span>
+                <span class="text-copper">▶</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Pillar Card 2: @ExamLeap B.Ed & Assam Exam Strategy + eBooks -->
+          <div class="group rounded-2xl hairline bg-paper/70 dark:bg-panelDark overflow-hidden flex flex-col justify-between hover:border-copper transition-all">
+            <div>
+              <!-- Custom Illustrated Thumbnail SVG -->
+              <div class="aspect-video bg-obsidian relative overflow-hidden p-5 flex flex-col justify-between">
+                <svg class="absolute inset-0 w-full h-full opacity-85 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 400 225" fill="none">
+                  <rect width="400" height="225" fill="#12161F" />
+                  <rect x="85" y="42" width="110" height="140" rx="8" stroke="#FAF9F6" stroke-width="1.75" fill="rgba(255,255,255,0.03)" />
+                  <rect x="205" y="42" width="110" height="140" rx="8" stroke="#C85A32" stroke-width="2" fill="rgba(200,90,50,0.08)" />
+                  <line x1="105" y1="72" x2="175" y2="72" stroke="#FAF9F6" stroke-width="2" stroke-opacity="0.7" />
+                  <line x1="105" y1="94" x2="165" y2="94" stroke="#FAF9F6" stroke-width="1.5" stroke-opacity="0.4" />
+                  <line x1="105" y1="114" x2="170" y2="114" stroke="#FAF9F6" stroke-width="1.5" stroke-opacity="0.4" />
+                  <circle cx="260" cy="112" r="24" stroke="#C85A32" stroke-width="2" />
+                  <path d="M250 112 L257 119 L272 104" stroke="#FAF9F6" stroke-width="2" fill="none" />
+                </svg>
+                <div class="relative z-10 flex items-center justify-between">
+                  <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-ivory text-obsidian font-semibold">@ExamLeap</span>
+                  <span class="font-mono text-[11px] text-ivory/80">170+ Videos • eBooks</span>
+                </div>
+                <div class="relative z-10">
+                  <p class="font-serif italic text-xl text-ivory">B.Ed Entrance, Assam GK &amp; PYQ Compendiums</p>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-2.5">
+                <h3 class="font-serif text-2xl">Exam Strategy &amp; Study eBooks</h3>
+                <p class="text-sm text-slateInk dark:text-zinc-300 leading-relaxed">
+                  Solved Dibrugarh University B.Ed papers, NEP 2020 &amp; SDG deep-dives, Assam National Parks &amp; Padma Awards GK, plus curated PYQ &amp; mock test eBooks.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6">
+              <button type="button" onclick="openVideoPreview('@ExamLeap: B.Ed, DHS & Assam Competitive Strategy', 'Home to 170+ educational videos including solved Dibrugarh University B.Ed papers, NEP 2020 summaries, Assam GK, and custom Static GK + PYQ PDF compendiums.', 'https://www.youtube.com/@ExamLeap')"
+                class="w-full py-2.5 px-4 rounded-xl hairline bg-ivory dark:bg-cleanroom hover:border-copper text-xs font-mono font-semibold flex items-center justify-between transition-colors">
+                <span>Preview Strategy &amp; Guides</span>
+                <span class="text-copper">▶</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Pillar Card 3: @HeySudeshnaSaikia Personal Vlogs & Sukoon Series -->
+          <div class="group rounded-2xl hairline bg-paper/70 dark:bg-panelDark overflow-hidden flex flex-col justify-between hover:border-copper transition-all">
+            <div>
+              <!-- Custom Illustrated Thumbnail SVG -->
+              <div class="aspect-video bg-obsidian relative overflow-hidden p-5 flex flex-col justify-between">
+                <svg class="absolute inset-0 w-full h-full opacity-85 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 400 225" fill="none">
+                  <rect width="400" height="225" fill="#171412" />
+                  <circle cx="295" cy="65" r="55" fill="#C85A32" fill-opacity="0.22" />
+                  <!-- Horizon, Sun & Scenic Journey Path -->
+                  <path d="M20 155 Q115 110 210 148 T380 135" stroke="#E07A54" stroke-width="2" fill="none" />
+                  <path d="M20 182 Q130 152 240 180 T380 172" stroke="#FAF9F6" stroke-width="1.4" stroke-opacity="0.5" fill="none" />
+                  <path d="M110 92 L135 78 L155 86 L185 68" stroke="#FAF9F6" stroke-width="1.5" stroke-dasharray="3 3" fill="none" />
+                </svg>
+                <div class="relative z-10 flex items-center justify-between">
+                  <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-copper text-white">@HeySudeshnaSaikia</span>
+                  <span class="font-mono text-[11px] text-ivory/80">Sukoon 🌿 Series</span>
+                </div>
+                <div class="relative z-10">
+                  <p class="font-serif italic text-xl text-ivory">Sukoon 🌿 — Travel Vlogs &amp; PhD Life Diaries</p>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-2.5">
+                <h3 class="font-serif text-2xl">Sukoon &amp; Campus Journeys</h3>
+                <p class="text-sm text-slateInk dark:text-zinc-300 leading-relaxed">
+                  My personal creative space capturing peaceful moments, scenic rail &amp; flight journeys from NIT Warangal to Assam, and candid snapshots of life behind the research bench.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6">
+              <button type="button" onclick="openVideoPreview('@HeySudeshnaSaikia: Sukoon 🌿 Travel & PhD Diaries', 'A personal video journal capturing peaceful moments, Vande Bharat & airport journeys between NIT Warangal and home, and everyday reflections.', 'https://www.youtube.com/@HeySudeshnaSaikia')"
+                class="w-full py-2.5 px-4 rounded-xl hairline bg-ivory dark:bg-cleanroom hover:border-copper text-xs font-mono font-semibold flex items-center justify-between transition-colors">
+                <span>Watch @HeySudeshnaSaikia</span>
+                <span class="text-copper">▶</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. BEYOND THE LAB (PERSONAL CORNER BENTO GRID)
+    ========================================================== -->
+    <section id="personal" data-editable-section="Beyond the Lab" class="py-16 sm:py-24 hairline-b bg-paper/45 dark:bg-panelDark/30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="space-y-2 max-w-2xl mb-12">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-copper">04 / Beyond the Cleanroom</span>
+          <h2 class="font-serif text-4xl sm:text-5xl tracking-tight">Bookshelf, Places &amp; Scientific Art</h2>
+          <p class="text-sm sm:text-base text-slateInk dark:text-zinc-300 pt-1">
+            A glimpse into the books that shape my thinking, the landscapes between Assam and Telangana, and late-night 3D visual experiments.
+          </p>
+        </div>
+
+        <!-- Editorial Bento Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          
+          <!-- Bento 1: Curated Bookshelf (5 cols) -->
+          <div class="lg:col-span-5 rounded-2xl hairline bg-ivory dark:bg-panelDark p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs uppercase tracking-wider text-copper">Curated Bookshelf</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="addNewBookItem()"
+                    class="edit-only-control hidden px-2.5 py-1 rounded-lg bg-copper text-white font-mono text-[10px] font-semibold">
+                    + Book
+                  </button>
+                  <span class="font-mono text-[11px] text-slateInk dark:text-zinc-400">Click book for note</span>
+                </div>
+              </div>
+              <h3 class="font-serif text-3xl mb-4">What I’m Reading &amp; Revisiting</h3>
+
+              <div id="bookshelf-list" class="space-y-2.5">
+                <div class="book-row relative flex items-center gap-1.5">
+                  <button type="button" onclick="selectBook(0)"
+                    class="book-item w-full text-left p-3.5 rounded-xl hairline bg-paper/80 dark:bg-cleanroom hover:border-copper transition-all">
+                    <div class="flex items-center justify-between">
+                      <span class="font-semibold text-sm">The Character of Physical Law</span>
+                      <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-copper/15 text-copper">Physics</span>
+                    </div>
+                    <span class="block text-xs text-slateInk dark:text-zinc-400 mt-0.5">Richard P. Feynman</span>
+                  </button>
+                  <button type="button" onclick="removeClosestItem(this, '.book-row')"
+                    class="edit-only-control hidden px-2 py-2 rounded-lg bg-red-600/15 text-red-600 dark:text-red-400 font-mono text-xs" title="Remove book">✕</button>
+                </div>
+
+                <div class="book-row relative flex items-center gap-1.5">
+                  <button type="button" onclick="selectBook(1)"
+                    class="book-item w-full text-left p-3.5 rounded-xl hairline bg-paper/80 dark:bg-cleanroom hover:border-copper transition-all">
+                    <div class="flex items-center justify-between">
+                      <span class="font-semibold text-sm">A History of Assam</span>
+                      <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-copper/15 text-copper">History</span>
+                    </div>
+                    <span class="block text-xs text-slateInk dark:text-zinc-400 mt-0.5">Sir Edward Gait • Archival Reference</span>
+                  </button>
+                  <button type="button" onclick="removeClosestItem(this, '.book-row')"
+                    class="edit-only-control hidden px-2 py-2 rounded-lg bg-red-600/15 text-red-600 dark:text-red-400 font-mono text-xs" title="Remove book">✕</button>
+                </div>
+
+                <div class="book-row relative flex items-center gap-1.5">
+                  <button type="button" onclick="selectBook(2)"
+                    class="book-item w-full text-left p-3.5 rounded-xl hairline bg-paper/80 dark:bg-cleanroom hover:border-copper transition-all">
+                    <div class="flex items-center justify-between">
+                      <span class="font-semibold text-sm">The Shadow Lines</span>
+                      <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-copper/15 text-copper">Fiction</span>
+                    </div>
+                    <span class="block text-xs text-slateInk dark:text-zinc-400 mt-0.5">Amitav Ghosh</span>
+                  </button>
+                  <button type="button" onclick="removeClosestItem(this, '.book-row')"
+                    class="edit-only-control hidden px-2 py-2 rounded-lg bg-red-600/15 text-red-600 dark:text-red-400 font-mono text-xs" title="Remove book">✕</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Reading Margin Note -->
+            <div class="mt-5 p-4 rounded-xl bg-paper dark:bg-cleanroom hairline-t">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-copper block mb-1">Margin Note</span>
+              <p id="book-note" class="text-xs text-slateInk dark:text-zinc-300 italic leading-relaxed">
+                “Feynman’s lectures remain my gold standard for explaining symmetry and conservation laws without hiding behind jargon—a direct inspiration for my science teaching on @ExamLeap.”
+              </p>
+            </div>
+          </div>
+
+          <!-- Bento 2: Places & Visual Journal (7 cols) -->
+          <div class="lg:col-span-7 rounded-2xl hairline bg-ivory dark:bg-panelDark p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs uppercase tracking-wider text-copper">Places &amp; Visual Journal</span>
+                <span class="font-mono text-[11px] text-slateInk dark:text-zinc-400">Tap frame to expand</span>
+              </div>
+              <h3 class="font-serif text-3xl mb-4">Postcards from Assam, Warangal &amp; Conferences</h3>
+
+              <!-- 3 Postcard Frames with Fallback & Lightbox -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                
+                <!-- Postcard 1: Assam -->
+                <button type="button" onclick="openLightbox('Brahmaputra Valley, Assam', 'Misty river mornings, tea gardens, and the historical landscapes of Upper Assam that inspired my heritage documentaries.', 'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=900&q=80')"
+                  class="group text-left rounded-xl overflow-hidden hairline bg-paper dark:bg-cleanroom hover:border-copper transition-all">
+                  <div class="aspect-[4/3] overflow-hidden bg-zinc-900">
+                    <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=600&q=80"
+                      onerror="this.src='https://placehold.co/600x450/111318/FAF9F6?text=Assam+Valley'"
+                      alt="Lush green hills and river valley in Assam"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  </div>
+                  <div class="p-3">
+                    <span class="font-mono text-[10px] text-copper block">HOME • ASSAM</span>
+                    <span class="font-semibold text-xs block mt-0.5">Brahmaputra Valley</span>
+                  </div>
+                </button>
+
+                <!-- Postcard 2: Warangal -->
+                <button type="button" onclick="openLightbox('Warangal & NITW Campus Evenings', 'From ancient Kakatiya stone arches to late-evening walks back from the thin-film characterization lab at NIT Warangal.', 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=900&q=80')"
+                  class="group text-left rounded-xl overflow-hidden hairline bg-paper dark:bg-cleanroom hover:border-copper transition-all">
+                  <div class="aspect-[4/3] overflow-hidden bg-zinc-900">
+                    <img src="https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=600&q=80"
+                      onerror="this.src='https://placehold.co/600x450/111318/FAF9F6?text=Warangal+Heritage'"
+                      alt="Historic South Indian stone architecture in Telangana"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  </div>
+                  <div class="p-3">
+                    <span class="font-mono text-[10px] text-copper block">LAB • TELANGANA</span>
+                    <span class="font-semibold text-xs block mt-0.5">Warangal &amp; Campus</span>
+                  </div>
+                </button>
+
+                <!-- Postcard 3: Conference Travels -->
+                <button type="button" onclick="openLightbox('Academic Conferences & Symposiums', 'Exchanging ideas on neuromorphic hardware, ferroelectric oxides, and device physics with researchers across India.', 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80')"
+                  class="group text-left rounded-xl overflow-hidden hairline bg-paper dark:bg-cleanroom hover:border-copper transition-all">
+                  <div class="aspect-[4/3] overflow-hidden bg-zinc-900">
+                    <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=600&q=80"
+                      onerror="this.src='https://placehold.co/600x450/111318/FAF9F6?text=Conference+Notes'"
+                      alt="Academic conference auditorium and research discussions"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  </div>
+                  <div class="p-3">
+                    <span class="font-mono text-[10px] text-copper block">TRAVEL • SYMPOSIA</span>
+                    <span class="font-semibold text-xs block mt-0.5">Conference Notes</span>
+                  </div>
+                </button>
+
+              </div>
+            </div>
+
+            <!-- 3D Scientific Art Strip -->
+            <div class="mt-6 rounded-xl hairline bg-paper/90 dark:bg-cleanroom p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-copper/15 text-copper flex items-center justify-center font-mono text-xs font-bold shrink-0">
+                  3D
+                </div>
+                <div>
+                  <h4 class="text-sm font-semibold">3D Scientific Art &amp; Device Renders</h4>
+                  <p class="text-xs text-slateInk dark:text-zinc-400 mt-0.5 leading-relaxed">
+                    Outside experiments, I enjoy sculpting 3D thin-film crossbar architectures, crystal lattices, and optical setups in <strong class="text-obsidian dark:text-zinc-200">Blender &amp; Fusion 360</strong> for manuscripts and YouTube visuals.
+                  </p>
+                </div>
+              </div>
+              <span class="font-mono text-[11px] px-3 py-1.5 rounded-lg hairline bg-ivory dark:bg-panelDark shrink-0 self-start sm:self-center">
+                Blender • Fusion 360
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. CONNECT & COLLABORATE
+    ========================================================== -->
+    <section id="connect" data-editable-section="Connect & Collaborate" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          
+          <!-- Left Correspondence Column -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="space-y-2">
+              <span class="font-mono text-xs uppercase tracking-[0.2em] text-copper">05 / Connect &amp; Collaborate</span>
+              <h2 class="font-serif text-4xl sm:text-5xl tracking-tight">Let’s Talk Physics, Teaching or Ideas</h2>
+              <p class="text-sm text-slateInk dark:text-zinc-300 leading-relaxed pt-1">
+                Whether you’d like to discuss ferroelectric memristors, collaborate on thin-film characterization, or connect regarding <strong class="text-obsidian dark:text-white">@ExamLeap</strong> &amp; <strong class="text-obsidian dark:text-white">@HeySudeshnaSaikia</strong>, feel free to reach out.
+              </p>
+            </div>
+
+            <!-- Copy Email Card (Dual Academic & Personal Emails) -->
+            <div class="rounded-2xl hairline bg-paper/80 dark:bg-panelDark p-5 space-y-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-slateInk dark:text-zinc-400 block">Academic &amp; Personal Correspondence</span>
+              
+              <!-- Academic Email -->
+              <div>
+                <span class="block font-mono text-[10px] text-copper mb-1">NIT Warangal Academic Email</span>
+                <div class="flex items-center justify-between gap-2 bg-ivory dark:bg-cleanroom px-3.5 py-2 rounded-xl hairline">
+                  <span id="email-academic" class="font-mono text-xs sm:text-sm truncate">ss25phr2r20@student.nitw.ac.in</span>
+                  <button type="button" onclick="copyEmailById('email-academic')"
+                    class="px-3 py-1 rounded-lg bg-copper text-white font-mono text-xs hover:opacity-90 transition-opacity shrink-0">
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <!-- Personal / Media Email -->
+              <div>
+                <span class="block font-mono text-[10px] text-slateInk dark:text-zinc-400 mb-1">Personal &amp; YouTube Inquiries</span>
+                <div class="flex items-center justify-between gap-2 bg-ivory dark:bg-cleanroom px-3.5 py-2 rounded-xl hairline">
+                  <span id="email-personal" class="font-mono text-xs sm:text-sm truncate">sudeshnasaikia039@gmail.com</span>
+                  <button type="button" onclick="copyEmailById('email-personal')"
+                    class="px-3 py-1 rounded-lg hairline bg-paper dark:bg-panelDark hover:border-copper font-mono text-xs transition-colors shrink-0">
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <p class="text-[11px] text-slateInk dark:text-zinc-400 pt-1">
+                Department of Physics, National Institute of Technology Warangal, Telangana 506004, India.
+              </p>
+            </div>
+
+            <!-- Academic & Social Links Grid -->
+            <div class="grid grid-cols-2 gap-3">
+              <a href="https://www.youtube.com/@ExamLeap" target="_blank" rel="noopener"
+                class="p-3.5 rounded-xl hairline bg-paper/60 dark:bg-panelDark hover:border-copper transition-colors flex items-center justify-between">
+                <div>
+                  <span class="block text-xs font-semibold">YouTube • Education</span>
+                  <span class="block font-mono text-[11px] text-copper">@ExamLeap</span>
+                </div>
+                <span class="text-xs">↗</span>
+              </a>
+
+              <a href="https://www.youtube.com/@HeySudeshnaSaikia" target="_blank" rel="noopener"
+                class="p-3.5 rounded-xl hairline bg-paper/60 dark:bg-panelDark hover:border-copper transition-colors flex items-center justify-between">
+                <div>
+                  <span class="block text-xs font-semibold">YouTube • Personal</span>
+                  <span class="block font-mono text-[11px] text-copper">@HeySudeshnaSaikia</span>
+                </div>
+                <span class="text-xs">↗</span>
+              </a>
+
+              <a href="https://www.linkedin.com/in/sudeshnasaikia" target="_blank" rel="noopener"
+                class="p-3.5 rounded-xl hairline bg-paper/60 dark:bg-panelDark hover:border-copper transition-colors flex items-center justify-between">
+                <div>
+                  <span class="block text-xs font-semibold">LinkedIn</span>
+                  <span class="block font-mono text-[11px] text-slateInk dark:text-zinc-400">/in/sudeshnasaikia</span>
+                </div>
+                <span class="text-xs">↗</span>
+              </a>
+
+              <a href="https://scholar.google.com" target="_blank" rel="noopener"
+                class="p-3.5 rounded-xl hairline bg-paper/60 dark:bg-panelDark hover:border-copper transition-colors flex items-center justify-between">
+                <div>
+                  <span class="block text-xs font-semibold">Google Scholar</span>
+                  <span class="block font-mono text-[11px] text-slateInk dark:text-zinc-400">Publications</span>
+                </div>
+                <span class="text-xs">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Interactive Contact Form -->
+          <div class="lg:col-span-7">
+            <div class="rounded-2xl hairline bg-paper/70 dark:bg-panelDark p-6 sm:p-8 shadow-editorial dark:shadow-editorialDark">
+              <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
+                <div class="flex items-center justify-between pb-3 hairline-b">
+                  <h3 class="font-serif text-2xl sm:text-3xl">Send a Direct Note</h3>
+                  <span class="font-mono text-[11px] text-copper">Response within 24–48h</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="sender-name" class="block font-mono text-xs mb-1.5">Your Name</label>
+                    <input id="sender-name" type="text" required placeholder="Dr. / Prof. / Alex..."
+                      class="w-full px-3.5 py-2.5 rounded-xl hairline bg-ivory dark:bg-cleanroom text-sm focus:outline-none focus:border-copper" />
+                  </div>
+                  <div>
+                    <label for="sender-email" class="block font-mono text-xs mb-1.5">Email Address</label>
+                    <input id="sender-email" type="email" required placeholder="you@university.edu"
+                      class="w-full px-3.5 py-2.5 rounded-xl hairline bg-ivory dark:bg-cleanroom text-sm focus:outline-none focus:border-copper" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="inquiry-topic" class="block font-mono text-xs mb-1.5">Topic</label>
+                  <select id="inquiry-topic"
+                    class="w-full px-3.5 py-2.5 rounded-xl hairline bg-ivory dark:bg-cleanroom text-sm focus:outline-none focus:border-copper">
+                    <option value="Research Collaboration">Research Collaboration (Memristors / Thin Films)</option>
+                    <option value="Invited Talk / Seminar">Invited Talk / Academic Seminar</option>
+                    <option value="@ExamLeap / Study Guides">@ExamLeap / Educational Collaboration</option>
+                    <option value="@HeySudeshnaSaikia / General Hello">@HeySudeshnaSaikia / Say Hello</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="sender-message" class="block font-mono text-xs mb-1.5">Message</label>
+                  <textarea id="sender-message" rows="4" required placeholder="Share details about your research question, talk invitation, or collaboration idea..."
+                    class="w-full px-3.5 py-2.5 rounded-xl hairline bg-ivory dark:bg-cleanroom text-sm focus:outline-none focus:border-copper"></textarea>
+                </div>
+
+                <button type="submit"
+                  class="w-full py-3 px-5 rounded-xl bg-copper text-white font-semibold text-sm hover:bg-obsidian dark:hover:bg-ivory dark:hover:text-obsidian transition-colors">
+                  Send Message
+                </button>
+              </form>
+
+              <!-- Instant Confirmation State -->
+              <div id="contact-success" class="hidden py-10 text-center space-y-4">
+                <div class="w-12 h-12 rounded-full bg-copper/15 text-copper mx-auto flex items-center justify-center font-mono text-lg">
+                  ✓
+                </div>
+                <h3 class="font-serif text-3xl">Message Recorded</h3>
+                <p id="contact-success-detail" class="text-sm text-slateInk dark:text-zinc-300 max-w-md mx-auto leading-relaxed"></p>
+                <button type="button" onclick="resetContactForm()"
+                  class="px-4 py-2 rounded-xl hairline bg-ivory dark:bg-cleanroom text-xs font-mono hover:border-copper transition-colors">
+                  Send Another Note
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="hairline-t bg-paper/60 dark:bg-panelDark/50 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slateInk dark:text-zinc-400">
+      <div class="flex items-center gap-3">
+        <span class="font-serif text-lg text-obsidian dark:text-ivory">Sudeshna Saikia</span>
+        <span>•</span>
+        <span class="font-mono text-[11px]">NIT Warangal • @ExamLeap • @HeySudeshnaSaikia</span>
+      </div>
+      <div class="flex items-center gap-5 font-mono text-[11px]">
+        <a href="#top" class="hover:text-copper transition-colors">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODALS (CV Preview, Video Brief, Lightbox, Add Entry)
+  ========================================================== -->
+
+  <!-- 1. Academic CV Modal -->
+  <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/70 backdrop-blur-sm p-4">
+    <div class="bg-ivory dark:bg-panelDark hairline rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-5 relative">
+      <div class="flex items-start justify-between pb-3 hairline-b">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-copper">Curriculum Vitae Summary</span>
+          <h3 class="font-serif text-3xl mt-0.5">Sudeshna Saikia</h3>
+          <p class="text-xs text-slateInk dark:text-zinc-400">PhD Research Scholar • Department of Physics, NIT Warangal</p>
+        </div>
+        <button type="button" onclick="closeModal('cv-modal')" class="p-2 rounded-xl hairline text-xs font-mono hover:border-copper">✕</button>
+      </div>
+
+      <div class="space-y-4 text-xs sm:text-sm text-slateInk dark:text-zinc-300">
+        <div>
+          <h4 class="font-mono text-xs uppercase text-obsidian dark:text-white font-semibold mb-1">Education &amp; Honours</h4>
+          <ul class="space-y-1 list-disc pl-4">
+            <li><strong class="text-obsidian dark:text-white">Ph.D. in Physics</strong> — National Institute of Technology Warangal (Dec 2025 – Present)</li>
+            <li><strong class="text-obsidian dark:text-white">M.Sc. Physics (University Gold Medal)</strong> — Assam Science and Technology University (2021 – 2023)</li>
+            <li><strong class="text-obsidian dark:text-white">B.Sc. Physics (Honours)</strong> — Assam Science and Technology University (2018 – 2021)</li>
+            <li><strong class="text-obsidian dark:text-white">Higher Secondary (Class XII)</strong> — Valley High Academy, Jorhat (2016 – 2018)</li>
+            <li><strong class="text-obsidian dark:text-white">Class X</strong> — Jorhat Govt. Girls H.S. and M.P. School (2016)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase text-obsidian dark:text-white font-semibold mb-1">Experience &amp; Fellowships</h4>
+          <p>University Gold Medal (M.Sc. Physics, ASTU) • Focus Area Summer Research Fellowship (FASRF) • Physics Teacher at Jnan Bikash Vidyapith (2023–2025) • Hydrocarbon Field Engineer Trainee at Oilmax Energy Pvt. Ltd. (2023).</p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase text-obsidian dark:text-white font-semibold mb-1">Contact &amp; Location</h4>
+          <p class="font-mono text-xs">ss25phr2r20@student.nitw.ac.in • Sivasagar, Assam / NIT Warangal</p>
+        </div>
+      </div>
+
+      <div class="pt-3 hairline-t flex flex-wrap items-center justify-end gap-3">
+        <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl hairline text-xs font-mono hover:border-copper">
+          Print / Save PDF
+        </button>
+        <a href="#connect" onclick="closeModal('cv-modal')" class="px-4 py-2 rounded-xl bg-copper text-white text-xs font-semibold">
+          Request Full PDF CV
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Video Preview Modal -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/70 backdrop-blur-sm p-4">
+    <div class="bg-ivory dark:bg-panelDark hairline rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between pb-3 hairline-b">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-copper">YouTube Channel Feature</span>
+          <h3 id="video-modal-title" class="font-serif text-2xl sm:text-3xl mt-0.5"></h3>
+        </div>
+        <button type="button" onclick="closeModal('video-modal')" class="p-2 rounded-xl hairline text-xs font-mono hover:border-copper">✕</button>
+      </div>
+      <p id="video-modal-desc" class="text-sm text-slateInk dark:text-zinc-300 leading-relaxed"></p>
+      <div class="pt-2 flex items-center justify-end gap-3">
+        <button type="button" onclick="closeModal('video-modal')" class="px-4 py-2 rounded-xl hairline text-xs font-mono">Close</button>
+        <a id="video-modal-link" href="https://www.youtube.com/@ExamLeap" target="_blank" rel="noopener"
+          class="px-4 py-2.5 rounded-xl bg-copper text-white text-xs font-semibold flex items-center gap-2">
+          <span>Watch on YouTube</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Lightbox Modal for Visual Journal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/80 backdrop-blur-sm p-4">
+    <div class="bg-ivory dark:bg-panelDark hairline rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
+      <div class="aspect-video bg-black relative">
+        <img id="lightbox-img" src="" alt="Visual journal expanded view" class="w-full h-full object-cover" />
+        <button type="button" onclick="closeModal('lightbox-modal')"
+          class="absolute top-3 right-3 px-3 py-1.5 rounded-xl bg-obsidian/80 text-white text-xs font-mono hover:bg-copper">
+          Close ✕
+        </button>
+      </div>
+      <div class="p-5 sm:p-6 space-y-1.5">
+        <h3 id="lightbox-title" class="font-serif text-2xl"></h3>
+        <p id="lightbox-caption" class="text-xs sm:text-sm text-slateInk dark:text-zinc-300 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Add Scholarly Entry Modal -->
+  <div id="add-entry-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/70 backdrop-blur-sm p-4">
+    <div class="bg-ivory dark:bg-panelDark hairline rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between pb-3 hairline-b">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-copper">Scholarly Ledger</span>
+          <h3 class="font-serif text-2xl sm:text-3xl mt-0.5">Add Publication, Conference or Workshop</h3>
+        </div>
+        <button type="button" onclick="closeModal('add-entry-modal')" class="p-2 rounded-xl hairline text-xs font-mono hover:border-copper">✕</button>
+      </div>
+      <form onsubmit="submitNewEntry(event)" class="space-y-3.5 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono mb-1">Category</label>
+            <select id="new-entry-category" class="w-full px-3 py-2 rounded-xl hairline bg-paper dark:bg-cleanroom">
+              <option value="publication">Manuscript / Publication</option>
+              <option value="conference">Conference</option>
+              <option value="workshop">Workshop / Honour</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-mono mb-1">Status Badge</label>
+            <input id="new-entry-badge" type="text" required placeholder="e.g., PUBLISHED • 2026"
+              class="w-full px-3 py-2 rounded-xl hairline bg-paper dark:bg-cleanroom" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-mono mb-1">Venue / Journal / Date</label>
+          <input id="new-entry-meta" type="text" required placeholder="e.g., Applied Physics Letters • 2026"
+            class="w-full px-3 py-2 rounded-xl hairline bg-paper dark:bg-cleanroom" />
+        </div>
+        <div>
+          <label class="block font-mono mb-1">Title</label>
+          <input id="new-entry-title" type="text" required placeholder="Title of your paper, talk, or workshop..."
+            class="w-full px-3 py-2 rounded-xl hairline bg-paper dark:bg-cleanroom" />
+        </div>
+        <div>
+          <label class="block font-mono mb-1">Authors / Description</label>
+          <input id="new-entry-desc" type="text" required placeholder="S. Saikia et al. • NIT Warangal"
+            class="w-full px-3 py-2 rounded-xl hairline bg-paper dark:bg-cleanroom" />
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeModal('add-entry-modal')" class="px-4 py-2 rounded-xl hairline font-mono">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-copper text-white font-semibold">Add to Portfolio</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE JAVASCRIPT
+  ========================================================== -->
+  <script>
+    // 1. Toast Notification System
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toast-message');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+      }, 3200);
+    }
+
+    // 2. Interactive Hysteresis Canvas State & Rendering
+    const canvas = document.getElementById('hysteresis-canvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    let deviceMode = 'memristor';
+    let phase = 0.6;
+    let autoSweep = true;
+    let conductanceScale = 1.0;
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, rect.width * dpr);
+      canvas.height = Math.max(1, rect.height * dpr);
+      if (ctx) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawHysteresis();
+      }
+    }
+
+    function setDeviceMode(mode) {
+      deviceMode = mode;
+      const memBtn = document.getElementById('mode-memristor-btn');
+      const ferroBtn = document.getElementById('mode-ferroelectric-btn');
+      const loopLabel = document.getElementById('loop-label');
+      const title = document.getElementById('schematic-title');
+      const btnPos = document.getElementById('btn-pulse-pos');
+      const btnNeg = document.getElementById('btn-pulse-neg');
+
+      if (mode === 'memristor') {
+        memBtn.className = 'px-2.5 py-1 rounded-lg bg-copper text-white font-mono text-[10px] font-semibold transition-colors';
+        ferroBtn.className = 'px-2.5 py-1 rounded-lg text-slateInk dark:text-zinc-300 hover:text-copper font-mono text-[10px] font-semibold transition-colors';
+        loopLabel.textContent = 'Pinched I–V Hysteresis Loop';
+        title.innerHTML = 'Pt / Hf<sub>0.5</sub>Zr<sub>0.5</sub>O<sub>2</sub> / TiN Memristor';
+        btnPos.textContent = '+V SET (LTP)';
+        btnNeg.textContent = '-V RESET (LTD)';
+      } else {
+        ferroBtn.className = 'px-2.5 py-1 rounded-lg bg-copper text-white font-mono text-[10px] font-semibold transition-colors';
+        memBtn.className = 'px-2.5 py-1 rounded-lg text-slateInk dark:text-zinc-300 hover:text-copper font-mono text-[10px] font-semibold transition-colors';
+        loopLabel.textContent = 'Ferroelectric P–E Polarization Loop';
+        title.innerHTML = 'Orthorhombic Hf<sub>0.5</sub>Zr<sub>0.5</sub>O<sub>2</sub> Capacitor';
+        btnPos.textContent = '+E Pole (+Pr)';
+        btnNeg.textContent = '-E Pole (-Pr)';
+      }
+      drawHysteresis();
+    }
+
+    function triggerPulse(type) {
+      if (type === 'potentiate') {
+        autoSweep = false;
+        conductanceScale = Math.min(1.35, conductanceScale + 0.12);
+        phase = Math.PI * 0.35;
+        showToast(deviceMode === 'memristor' ? 'Applied +V SET pulse: Synaptic weight potentiated (LTP).' : 'Applied +E field: Polarized to +Pr state.');
+      } else if (type === 'depress') {
+        autoSweep = false;
+        conductanceScale = Math.max(0.65, conductanceScale - 0.12);
+        phase = Math.PI * 1.35;
+        showToast(deviceMode === 'memristor' ? 'Applied -V RESET pulse: Synaptic weight depressed (LTD).' : 'Applied -E field: Polarized to -Pr state.');
+      } else {
+        autoSweep = true;
+        conductanceScale = 1.0;
+        showToast('Resumed continuous AC voltage/field sweep.');
+      }
+      drawHysteresis();
+    }
+
+    function getLoopPoint(theta) {
+      const vNorm = Math.sin(theta);
+      const dir = Math.cos(theta);
+      if (deviceMode === 'memristor') {
+        const gHrs = 0.22;
+        const gLrs = Math.min(0.95, 0.82 * conductanceScale);
+        let conductance;
+
+        if (theta <= Math.PI) {
+          const setStep = 1 / (1 + Math.exp(-(theta - 0.34 * Math.PI) * 14));
+          conductance = gHrs + (gLrs - gHrs) * setStep;
+        } else {
+          const resetStep = 1 / (1 + Math.exp(-(theta - 1.34 * Math.PI) * 14));
+          conductance = gLrs - (gLrs - gHrs) * resetStep;
+        }
+
+        const iNorm = conductance * (0.68 * vNorm + 0.32 * Math.pow(vNorm, 3));
+        return {
+          x: vNorm,
+          y: Math.max(-0.92, Math.min(0.92, iNorm)),
+          dir,
+          isLrs: conductance > (gHrs + gLrs) * 0.5
+        };
+      } else {
+        const ec = 0.36;
+        const shifted = dir >= 0 ? (vNorm - ec) : (vNorm + ec);
+        const pNorm = 0.82 * Math.tanh(shifted * 4.2) + 0.08 * vNorm;
+        return { x: vNorm, y: Math.max(-0.92, Math.min(0.92, pNorm)), dir, isLrs: pNorm >= 0 };
+      }
+    }
+
+    function drawHysteresis() {
+      if (!canvas || !ctx) return;
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      if (!w || !h) return;
+
+      const isDark = document.documentElement.classList.contains('dark');
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w / 2;
+      const cy = h / 2;
+      const rx = w * 0.40;
+      const ry = h * 0.38;
+
+      ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.12)' : 'rgba(17,19,24,0.12)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(16, cy);
+      ctx.lineTo(w - 16, cy);
+      ctx.moveTo(cx, 14);
+      ctx.lineTo(cx, h - 14);
+      ctx.stroke();
+
+      ctx.fillStyle = isDark ? 'rgba(255,255,255,0.45)' : 'rgba(17,19,24,0.5)';
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillText(deviceMode === 'memristor' ? '+V (Bias)' : '+E (MV/cm)', w - 68, cy - 6);
+      ctx.fillText(deviceMode === 'memristor' ? 'I (mA)' : 'P (µC/cm²)', cx + 8, 22);
+
+      ctx.beginPath();
+      const steps = 360;
+      for (let s = 0; s <= steps; s++) {
+        const t = (s / steps) * Math.PI * 2;
+        const pt = getLoopPoint(t);
+        const px = cx + pt.x * rx;
+        const py = cy - pt.y * ry;
+        if (s === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = '#C85A32';
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      if (deviceMode === 'memristor') {
+        ctx.fillStyle = isDark ? 'rgba(224, 122, 84, 0.85)' : 'rgba(200, 90, 50, 0.85)';
+        ctx.font = '9px "JetBrains Mono", monospace';
+        ctx.fillText('SET ↑', cx + rx * 0.62, cy - ry * 0.24);
+        ctx.fillText('LRS', cx + rx * 0.34, cy - ry * 0.56);
+        ctx.fillText('RESET ↓', cx - rx * 0.96, cy + ry * 0.32);
+        ctx.fillText('HRS', cx - rx * 0.52, cy + ry * 0.58);
+      }
+
+      const active = getLoopPoint(phase);
+      const ax = cx + active.x * rx;
+      const ay = cy - active.y * ry;
+
+      ctx.beginPath();
+      ctx.arc(ax, ay, 9, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(200, 90, 50, 0.25)';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(ax, ay, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#C85A32';
+      ctx.fill();
+
+      const vReadout = document.getElementById('voltage-readout');
+      const stateBadge = document.getElementById('state-badge');
+      if (vReadout && stateBadge) {
+        if (deviceMode === 'memristor') {
+          const volts = (active.x * 2.0).toFixed(2);
+          vReadout.textContent = `V = ${volts >= 0 ? '+' : ''}${volts} V`;
+          stateBadge.textContent = active.isLrs ? 'LRS • Conductive' : 'HRS • High Resistance';
+        } else {
+          const eField = (active.x * 2.0).toFixed(2);
+          vReadout.textContent = `E = ${eField >= 0 ? '+' : ''}${eField} MV/cm`;
+          stateBadge.textContent = active.y >= 0 ? '+Pr • Polarized Up' : '-Pr • Polarized Down';
+        }
+      }
+    }
+
+    function animateLoop() {
+      if (autoSweep) {
+        phase = (phase + 0.024) % (Math.PI * 2);
+        drawHysteresis();
+      }
+      requestAnimationFrame(animateLoop);
+    }
+
+    function scrubCanvas(clientX) {
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      autoSweep = false;
+      phase = ratio * Math.PI * 2;
+      drawHysteresis();
+    }
+
+    if (canvas) {
+      canvas.addEventListener('mousemove', (e) => {
+        if (e.buttons === 1 || !autoSweep) scrubCanvas(e.clientX);
+      });
+      canvas.addEventListener('click', (e) => scrubCanvas(e.clientX));
+      canvas.addEventListener('touchmove', (e) => {
+        if (e.touches[0]) scrubCanvas(e.touches[0].clientX);
+      }, { passive: true });
+    }
+
+    // 3. Theme Toggle & Mobile Menu
+    const themeToggle = document.getElementById('theme-toggle');
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle('dark', dark);
+      const icon = document.getElementById('theme-icon');
+      const label = document.getElementById('theme-label');
+      if (icon) icon.textContent = dark ? '☾' : '☀';
+      if (label) label.textContent = dark ? 'Cleanroom' : 'Daylight';
+      drawHysteresis();
+    }
+
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        const isDark = !document.documentElement.classList.contains('dark');
+        applyTheme(isDark);
+      });
+    }
+
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    if (mobileBtn && mobileDrawer) {
+      mobileBtn.addEventListener('click', () => mobileDrawer.classList.toggle('hidden'));
+    }
+    function closeMobileMenu() {
+      if (mobileDrawer) mobileDrawer.classList.add('hidden');
+    }
+
+    // 4. Ferroelectric Dipole Simulator
+    function updateDipoleField(val) {
+      const num = Number(val);
+      const eVal = (num / 50).toFixed(1);
+      const label = document.getElementById('efield-val');
+      const state = document.getElementById('dipole-state-label');
+      const grid = document.getElementById('dipole-grid');
+      if (label) label.textContent = `${num >= 0 ? '+' : ''}${eVal} MV/cm`;
+      if (state) {
+        if (num > 20) state.textContent = '+Pr Remnant State';
+        else if (num < -20) state.textContent = '-Pr Remnant State';
+        else state.textContent = 'Coercive Switching (~Ec)';
+      }
+      if (grid) {
+        grid.innerHTML = '';
+        for (let i = 0; i < 12; i++) {
+          const threshold = ((i % 6) - 2.5) * 14;
+          const up = num >= threshold;
+          const cell = document.createElement('div');
+          cell.className = 'w-9 h-9 rounded-lg hairline bg-paper dark:bg-panelDark flex items-center justify-center font-mono text-sm font-bold transition-transform duration-300';
+          cell.style.color = up ? '#C85A32' : '#64748B';
+          cell.textContent = up ? '↑' : '↓';
+          grid.appendChild(cell);
+        }
+      }
+    }
+
+    function setDipolePreset(val) {
+      const slider = document.getElementById('efield-slider');
+      if (slider) slider.value = val;
+      updateDipoleField(val);
+    }
+
+    // 5. Interactive Thesis Track Explorer
+    const researchTracks = [
+      {
+        tag: 'Ferroelectric Tunnel Junctions & FTJ Synapses',
+        title: 'Hf<sub>0.5</sub>Zr<sub>0.5</sub>O<sub>2</sub> Ferroelectric Memristors',
+        summary: 'Investigating rapid thermal annealing (RTA) kinetics and orthorhombic phase stabilization in doped HfO2 thin films to achieve reproducible multilevel conductance states for neuromorphic crossbar arrays.',
+        phenomena: 'Polarization-modulated tunneling electroresistance (TER), wake-up/fatigue dynamics, and analog STDP synaptic plasticity.',
+        tools: 'Radiant Ferroelectric Tester, Keithley 4200A-SCS, GIXRD, PFM',
+        thickness: 'Active Layer: ~10 nm HZO',
+        layers: [
+          { name: 'Top Electrode: Pt / TiN', role: 'Work-function asymmetry', accent: false },
+          { name: 'Ferroelectric: Hf0.5Zr0.5O2', role: 'Orthorhombic Pca21 polar barrier', accent: true },
+          { name: 'Bottom Electrode: TiN / Si', role: 'CMOS-compatible substrate', accent: false }
+        ]
+      },
+      {
+        tag: 'Flexible Dielectrics & Defect Engineering',
+        title: 'γ-Irradiated PVDF / MoS<sub>2</sub> Nanocomposites',
+        summary: 'Using controlled Co-60 gamma irradiation to tailor polymer-nanofiller interfaces, boost electroactive β-phase crystallinity, and tune dielectric percolation thresholds in flexible 2D-polymer films.',
+        phenomena: 'Interfacial Maxwell-Wagner-Sillars polarization, chain scission vs. crosslinking, and low-loss energy storage.',
+        tools: 'LCR Dielectric Analyzer, FTIR, XRD, Spin Coater',
+        thickness: 'Flexible Film: ~25 µm',
+        layers: [
+          { name: 'Ag / Au Contact Pads', role: 'Parallel-plate capacitor electrodes', accent: false },
+          { name: 'γ-PVDF + 2D MoS2 Nanosheets', role: 'Engineered interfacial traps', accent: true },
+          { name: 'Flexible PET / ITO Base', role: 'Mechanical bendability', accent: false }
+        ]
+      },
+      {
+        tag: 'Optoelectronic Synapses & In-Sensor Vision',
+        title: 'Ta<sub>2</sub>O<sub>5</sub> / WS<sub>2</sub> Heterostructure Photomemristors',
+        summary: 'Integrating 2D transition metal dichalcogenides with high-κ transition metal oxides to build light-gated artificial synapses capable of simultaneous optical sensing and non-volatile memory retention.',
+        phenomena: 'Persistent photoconductivity (PPC), oxygen-vacancy migration, and wavelength-selective neuromorphic vision.',
+        tools: 'Keithley SourceMeter, Monochromatic LED Array, Raman Spectroscopy',
+        thickness: 'Heterostructure: ~18 nm',
+        layers: [
+          { name: 'Transparent ITO Top Contact', role: 'Optical window (405–650 nm)', accent: false },
+          { name: '2D WS2 / Ta2O5 Bilayer', role: 'Photo-carrier trapping & switching', accent: true },
+          { name: 'p++ Si Bottom Gate', role: 'Electrostatic & bias control', accent: false }
+        ]
+      }
+    ];
+
+    function selectResearchTrack(index) {
+      const track = researchTracks[index];
+      if (!track) return;
+      document.querySelectorAll('.track-tab').forEach((btn, i) => {
+        if (i === index) {
+          btn.className = 'track-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-obsidian text-ivory dark:bg-ivory dark:text-obsidian transition-colors';
+        } else {
+          btn.className = 'track-tab px-3.5 py-2 rounded-xl text-xs font-mono font-semibold hairline bg-ivory dark:bg-cleanroom hover:border-copper transition-colors';
+        }
+      });
+      document.getElementById('track-tag').textContent = track.tag;
+      document.getElementById('track-title').innerHTML = track.title;
+      document.getElementById('track-summary').textContent = track.summary;
+      document.getElementById('track-phenomena').textContent = track.phenomena;
+      document.getElementById('track-tools').textContent = track.tools;
+      document.getElementById('track-thickness').textContent = track.thickness;
+
+      const stackEl = document.getElementById('track-stack-visual');
+      if (stackEl) {
+        stackEl.innerHTML = track.layers.map((layer) => `
+          <div class="p-3 rounded-xl hairline ${layer.accent ? 'bg-copper/15 border-copper/50' : 'bg-paper dark:bg-panelDark'} flex items-center justify-between gap-2">
+            <span class="font-mono text-xs font-semibold ${layer.accent ? 'text-copper' : ''}">${layer.name}</span>
+            <span class="text-[11px] text-slateInk dark:text-zinc-400">${layer.role}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    // 6. Publications & Conferences Filter + Citation Copy
+    function filterEntries(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach((b) => {
+        b.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-medium hairline bg-ivory dark:bg-panelDark hover:border-copper transition-colors';
+      });
+      if (btn) {
+        btn.className = 'filter-btn active px-3.5 py-2 rounded-xl text-xs font-mono font-medium bg-obsidian text-ivory dark:bg-ivory dark:text-obsidian transition-colors';
+      }
+      document.querySelectorAll('.entry-card').forEach((card) => {
+        const cat = card.getAttribute('data-category');
+        card.style.display = (category === 'all' || cat === category) ? '' : 'none';
+      });
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(successMsg);
+    }
+
+    function copyCitation(text) {
+      copyTextFallback(text, 'Citation copied to clipboard!');
+    }
+
+    function copyEmailById(id) {
+      const el = document.getElementById(id);
+      if (el) copyTextFallback(el.textContent.trim(), `Copied ${el.textContent.trim()}`);
+    }
+
+    // 7. Interactive Bookshelf Margin Notes
+    const bookNotes = [
+      '“Feynman’s lectures remain my gold standard for explaining symmetry and conservation laws without hiding behind jargon—a direct inspiration for my science teaching on @ExamLeap.”',
+      '“An essential archival companion when researching Ahom monuments, historic treaties, and Assam’s rich cultural timeline.”',
+      '“A deeply moving meditation on memory, borders, and how personal histories intertwine across cities and generations.”'
+    ];
+
+    function selectBook(idx) {
+      const noteEl = document.getElementById('book-note');
+      if (noteEl && bookNotes[idx]) {
+        noteEl.textContent = bookNotes[idx];
+      }
+    }
+
+    // 8. Modals, Video Preview & Lightbox
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+    }
+
+    function openVideoPreview(title, desc, url) {
+      document.getElementById('video-modal-title').textContent = title;
+      document.getElementById('video-modal-desc').textContent = desc;
+      document.getElementById('video-modal-link').href = url;
+      openModal('video-modal');
+    }
+
+    function openLightbox(title, caption, imgUrl) {
+      document.getElementById('lightbox-title').textContent = title;
+      document.getElementById('lightbox-caption').textContent = caption;
+      document.getElementById('lightbox-img').src = imgUrl;
+      openModal('lightbox-modal');
+    }
+
+    // Close modals on backdrop click or Escape key
+    ['cv-modal', 'video-modal', 'lightbox-modal', 'add-entry-modal'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('click', (e) => {
+          if (e.target === el) closeModal(id);
+        });
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['cv-modal', 'video-modal', 'lightbox-modal', 'add-entry-modal'].forEach(closeModal);
+      }
+    });
+
+    // 10. Visual Page Builder & Inline Section Editor
+    let isEditMode = false;
+
+    function attachSectionToolbars() {
+      document.querySelectorAll('main > section').forEach((sec) => {
+        if (sec.querySelector('.editable-section-bar')) return;
+        const secName = sec.getAttribute('data-editable-section') || 'Section';
+        const bar = document.createElement('div');
+        bar.className = 'editable-section-bar hidden items-center justify-between gap-2 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-4';
+        bar.innerHTML = `
+          <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-copper/15 text-copper font-semibold">SECTION: ${secName}</span>
+          <div class="flex items-center gap-1.5 font-mono text-[11px]">
+            <button type="button" onclick="moveSection(this, -1)" class="px-2.5 py-1 rounded-lg hairline bg-ivory dark:bg-panelDark hover:border-copper" title="Move section up">↑ Up</button>
+            <button type="button" onclick="moveSection(this, 1)" class="px-2.5 py-1 rounded-lg hairline bg-ivory dark:bg-panelDark hover:border-copper" title="Move section down">↓ Down</button>
+            <button type="button" onclick="duplicateSection(this)" class="px-2.5 py-1 rounded-lg hairline bg-ivory dark:bg-panelDark hover:border-copper" title="Duplicate section">Duplicate</button>
+            <button type="button" onclick="removeSection(this)" class="px-2.5 py-1 rounded-lg bg-red-600/15 text-red-600 dark:text-red-400 hover:bg-red-600 hover:text-white" title="Remove section">Remove</button>
+          </div>
+        `;
+        sec.insertBefore(bar, sec.firstChild);
+      });
+    }
+
+    function setEditableTextState(enable) {
+      const selectors = 'main h1, main h2, main h3, main h4, main p, main span.font-semibold, main li';
+      document.querySelectorAll(selectors).forEach((el) => {
+        if (el.closest('svg') || el.closest('.editable-section-bar') || el.closest('button')) return;
+        if (enable) {
+          el.setAttribute('contenteditable', 'true');
+        } else {
+          el.removeAttribute('contenteditable');
+        }
+      });
+    }
+
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      const body = document.body;
+      const banner = document.getElementById('edit-banner');
+      const label = document.getElementById('edit-mode-label');
+      const btn = document.getElementById('edit-mode-toggle');
+
+      if (isEditMode) {
+        attachSectionToolbars();
+        body.classList.add('edit-mode');
+        banner.classList.remove('hidden');
+        label.textContent = 'Editing...';
+        btn.classList.add('border-copper', 'text-copper');
+        setEditableTextState(true);
+        showToast('Edit Mode enabled: Click any text to edit, or add/remove sections.');
+      } else {
+        body.classList.remove('edit-mode');
+        banner.classList.add('hidden');
+        label.textContent = 'Edit Page';
+        btn.classList.remove('border-copper', 'text-copper');
+        setEditableTextState(false);
+        showToast('Edit Mode exited. Click "Save HTML" anytime to download your changes.');
+      }
+    }
+
+    function moveSection(btn, direction) {
+      const section = btn.closest('section');
+      const main = document.getElementById('top');
+      const sections = Array.from(main.querySelectorAll(':scope > section'));
+      const idx = sections.indexOf(section);
+      const targetIdx = idx + direction;
+      if (targetIdx < 0 || targetIdx >= sections.length) return;
+      if (direction === -1) {
+        main.insertBefore(section, sections[targetIdx]);
+      } else {
+        main.insertBefore(sections[targetIdx], section);
+      }
+      showToast('Section reordered.');
+    }
+
+    function duplicateSection(btn) {
+      const section = btn.closest('section');
+      const clone = section.cloneNode(true);
+      clone.removeAttribute('id');
+      section.parentNode.insertBefore(clone, section.nextSibling);
+      if (isEditMode) setEditableTextState(true);
+      showToast('Section duplicated.');
+    }
+
+    function removeSection(btn) {
+      const section = btn.closest('section');
+      const name = section.getAttribute('data-editable-section') || 'Section';
+      section.remove();
+      showToast(`Removed "${name}".`);
+    }
+
+    function addNewCustomSection() {
+      const main = document.getElementById('top');
+      const connectSec = document.getElementById('connect');
+      const newSec = document.createElement('section');
+      newSec.setAttribute('data-editable-section', 'Custom Section');
+      newSec.className = 'py-16 sm:py-24 hairline-b';
+      newSec.innerHTML = `
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-copper">New Section • Editable</span>
+            <h2 class="font-serif text-4xl sm:text-5xl tracking-tight">Awards, Teaching &amp; Outreach</h2>
+            <p class="text-sm sm:text-base text-slateInk dark:text-zinc-300 pt-1">
+              Click here to write about your teaching philosophy, invited talks, grants, or new projects.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="rounded-2xl hairline bg-paper/75 dark:bg-panelDark p-6 space-y-2">
+              <span class="font-mono text-[11px] uppercase text-copper">Highlight 01</span>
+              <h3 class="font-serif text-2xl">Click to Edit Card Title</h3>
+              <p class="text-sm text-slateInk dark:text-zinc-300 leading-relaxed">Add details, dates, or achievements directly in this card.</p>
+            </div>
+            <div class="rounded-2xl hairline bg-paper/75 dark:bg-panelDark p-6 space-y-2">
+              <span class="font-mono text-[11px] uppercase text-copper">Highlight 02</span>
+              <h3 class="font-serif text-2xl">Click to Edit Card Title</h3>
+              <p class="text-sm text-slateInk dark:text-zinc-300 leading-relaxed">Duplicate or remove this section anytime using the bar above.</p>
+            </div>
+          </div>
+        </div>
+      `;
+      main.insertBefore(newSec, connectSec || null);
+      attachSectionToolbars();
+      if (isEditMode) setEditableTextState(true);
+      newSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast('Added a new editable section!');
+    }
+
+    function submitNewEntry(event) {
+      event.preventDefault();
+      const cat = document.getElementById('new-entry-category').value;
+      const badge = document.getElementById('new-entry-badge').value.trim();
+      const meta = document.getElementById('new-entry-meta').value.trim();
+      const title = document.getElementById('new-entry-title').value.trim();
+      const desc = document.getElementById('new-entry-desc').value.trim();
+
+      const ledger = document.getElementById('entries-ledger');
+      const article = document.createElement('article');
+      article.setAttribute('data-category', cat);
+      article.className = 'entry-card rounded-2xl hairline bg-ivory dark:bg-panelDark p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+      article.innerHTML = `
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+            <span class="px-2.5 py-0.5 rounded-full bg-copper/15 text-copper font-semibold">${badge}</span>
+            <span class="text-slateInk dark:text-zinc-400">${meta}</span>
+          </div>
+          <h3 class="font-serif text-2xl">${title}</h3>
+          <p class="text-xs sm:text-sm text-slateInk dark:text-zinc-300">${desc}</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0 self-start sm:self-center">
+          <button type="button" onclick="copyCitation('${title.replace(/'/g, "\\'")} (${meta.replace(/'/g, "\\'")})')"
+            class="px-3.5 py-2 rounded-xl hairline bg-paper/80 dark:bg-cleanroom hover:border-copper font-mono text-xs">
+            Copy Citation
+          </button>
+          <button type="button" onclick="removeClosestItem(this, '.entry-card')"
+            class="edit-only-control hidden px-2.5 py-2 rounded-xl bg-red-600/15 text-red-600 dark:text-red-400 hover:bg-red-600 hover:text-white font-mono text-xs" title="Delete entry">
+            ✕
+          </button>
+        </div>
+      `;
+      ledger.insertBefore(article, ledger.firstChild);
+      if (isEditMode) setEditableTextState(true);
+      event.target.reset();
+      closeModal('add-entry-modal');
+      showToast('Added new entry to Publications & Conferences.');
+    }
+
+    function addNewBookItem() {
+      const list = document.getElementById('bookshelf-list');
+      const newIdx = bookNotes.length;
+      bookNotes.push('“Click this margin note in Edit Mode to write your personal reflection on this book.”');
+      const row = document.createElement('div');
+      row.className = 'book-row relative flex items-center gap-1.5';
+      row.innerHTML = `
+        <button type="button" onclick="selectBook(${newIdx})"
+          class="book-item w-full text-left p-3.5 rounded-xl hairline bg-paper/80 dark:bg-cleanroom hover:border-copper transition-all">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-sm">New Book Title</span>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-copper/15 text-copper">Topic</span>
+          </div>
+          <span class="block text-xs text-slateInk dark:text-zinc-400 mt-0.5">Author Name</span>
+        </button>
+        <button type="button" onclick="removeClosestItem(this, '.book-row')"
+          class="edit-only-control hidden px-2 py-2 rounded-lg bg-red-600/15 text-red-600 dark:text-red-400 font-mono text-xs" title="Remove book">✕</button>
+      `;
+      list.appendChild(row);
+      if (isEditMode) setEditableTextState(true);
+      selectBook(newIdx);
+      showToast('Added a new book—click its title or author to edit.');
+    }
+
+    function removeClosestItem(btn, selector) {
+      const item = btn.closest(selector);
+      if (item) {
+        item.remove();
+        showToast('Item removed.');
+      }
+    }
+
+    function exportEditedHTML() {
+      const cloneDoc = document.documentElement.cloneNode(true);
+      // Clean edit-mode state before exporting standalone HTML
+      const cloneBody = cloneDoc.querySelector('body');
+      cloneBody.classList.remove('edit-mode');
+      const cloneBanner = cloneDoc.querySelector('#edit-banner');
+      if (cloneBanner) cloneBanner.classList.add('hidden');
+      const cloneLabel = cloneDoc.querySelector('#edit-mode-label');
+      if (cloneLabel) cloneLabel.textContent = 'Edit Page';
+      cloneDoc.querySelectorAll('[contenteditable]').forEach((el) => el.removeAttribute('contenteditable'));
+      cloneDoc.querySelectorAll('.editable-section-bar').forEach((el) => el.remove());
+
+      const htmlString = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+      const blob = new Blob([htmlString], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded your updated standalone index.html!');
+    }
+
+    // 11. Interactive Contact Form Submission
+    function previewLocalPortrait(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = document.getElementById('profile-portrait');
+        if (img) img.src = e.target.result;
+        showToast('Profile photo updated in live preview.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      const email = document.getElementById('sender-email').value.trim();
+      const topic = document.getElementById('inquiry-topic').value;
+      const form = document.getElementById('contact-form');
+      const successBox = document.getElementById('contact-success');
+      const detail = document.getElementById('contact-success-detail');
+
+      form.classList.add('hidden');
+      successBox.classList.remove('hidden');
+      detail.textContent = `Thank you, ${name}. Your note regarding "${topic}" has been prepared for Sudeshna Saikia (reply copy noted for ${email}).`;
+      showToast('Note recorded! You can also email directly via the copy buttons.');
+    }
+
+    function resetContactForm() {
+      document.getElementById('contact-form').reset();
+      document.getElementById('contact-form').classList.remove('hidden');
+      document.getElementById('contact-success').classList.add('hidden');
+    }
+
+    // 11. Animated Red Ferrari Along Education Journey Road
+    const roadPath = document.getElementById('journey-road-path');
+    const ferrariGroup = document.getElementById('red-ferrari');
+    let ferrariProgress = 0.0;
+    let ferrariTarget = null;
+    let ferrariDriving = true;
+
+    function positionFerrariAt(t) {
+      if (!roadPath || !ferrariGroup) return;
+      const totalLen = roadPath.getTotalLength();
+      const clampedT = Math.max(0, Math.min(1, t));
+      const dist = clampedT * totalLen;
+      const pt = roadPath.getPointAtLength(dist);
+      const ahead = roadPath.getPointAtLength(Math.min(totalLen, dist + 2));
+      const behind = roadPath.getPointAtLength(Math.max(0, dist - 2));
+      const angleDeg = Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * (180 / Math.PI);
+      ferrariGroup.setAttribute('transform', `translate(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)}) rotate(${angleDeg.toFixed(2)})`);
+    }
+
+    function toggleFerrariDrive() {
+      ferrariDriving = !ferrariDriving;
+      ferrariTarget = null;
+      const icon = document.getElementById('ferrari-play-icon');
+      const label = document.getElementById('ferrari-play-label');
+      if (icon && label) {
+        icon.textContent = ferrariDriving ? '❚❚' : '▶';
+        label.textContent = ferrariDriving ? 'Pause Ferrari' : 'Resume Ferrari';
+      }
+    }
+
+    function driveFerrariTo(targetT) {
+      ferrariTarget = targetT;
+      ferrariDriving = true;
+      const icon = document.getElementById('ferrari-play-icon');
+      const label = document.getElementById('ferrari-play-label');
+      if (icon && label) {
+        icon.textContent = '❚❚';
+        label.textContent = 'Pause Ferrari';
+      }
+    }
+
+    function animateFerrari() {
+      if (ferrariDriving) {
+        if (ferrariTarget !== null) {
+          const diff = ferrariTarget - ferrariProgress;
+          if (Math.abs(diff) < 0.004) {
+            ferrariProgress = ferrariTarget;
+            ferrariTarget = null;
+            ferrariDriving = false;
+            const icon = document.getElementById('ferrari-play-icon');
+            const label = document.getElementById('ferrari-play-label');
+            if (icon && label) {
+              icon.textContent = '▶';
+              label.textContent = 'Resume Cruise';
+            }
+          } else {
+            ferrariProgress += diff * 0.06;
+          }
+        } else {
+          ferrariProgress += 0.0014;
+          if (ferrariProgress > 1.0) ferrariProgress = 0.0;
+        }
+        positionFerrariAt(ferrariProgress);
+      }
+      requestAnimationFrame(animateFerrari);
+    }
+
+    // Initialize Canvas on Window Load & Resize
+    window.addEventListener('resize', resizeCanvas);
+    window.onload = function () {
+      updateDipoleField(75);
+      selectResearchTrack(0);
+      resizeCanvas();
+      animateLoop();
+      positionFerrariAt(0);
+      animateFerrari();
+    };
+  </script>
+</body>
+</html>
